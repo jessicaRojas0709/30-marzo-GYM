@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 Mar – 5 Abr 2026 · Semana 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080810;--s1:#0f0f1a;--s2:#161622;--s3:#1e1e2c;
+  --border:#242436;--border2:#323248;
+  --text:#f0eef8;--dim:#7878a2;--muted:#3e3e58;
+  --lun:#ff6030;--mar:#30aaff;--mie:#505078;
+  --jue:#e030ff;--vie:#30ffcc;--sab:#ffaa30;--dom:#60ff80;
+  --mob:#f5a020;--str:#4488ff;--cal:#cc44ff;
+  --flex:#22ddaa;--abs:#ff4455;--run:#44ccff;
+  --new:#aaff44;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;}
+
+/* MASTHEAD */
+.mast{padding:28px 22px 20px;background:var(--s1);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.mast::after{content:'SEMANA 3';position:absolute;right:-8px;top:-8px;font-family:'Archivo Black',sans-serif;font-size:80px;color:rgba(255,255,255,0.02);pointer-events:none;user-select:none;letter-spacing:-2px;}
+.mast-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.22em;color:var(--dim);text-transform:uppercase;margin-bottom:8px;}
+.mast-h1{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,4.5vw,52px);line-height:0.93;letter-spacing:-0.02em;}
+.mast-sub{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.6;max-width:540px;}
+
+/* WEEK SUMMARY BAR */
+.week-sum{display:grid;grid-template-columns:repeat(7,1fr);background:var(--s1);border-bottom:1px solid var(--border);}
+.ws{padding:10px 6px;text-align:center;border-right:1px solid var(--border);}
+.ws:last-child{border-right:none;}
+.ws-day{font-family:'Archivo Black',sans-serif;font-size:12px;color:var(--dim);margin-bottom:2px;}
+.ws-date{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);margin-bottom:3px;}
+.ws-tags{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;}
+.ws-tag{font-size:6.5px;padding:1px 4px;border-radius:1px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;}
+.ws-tag.r{background:rgba(68,204,255,0.15);color:var(--run);}
+.ws-tag.g{background:rgba(34,221,170,0.12);color:var(--flex);}
+.ws-tag.s{background:rgba(68,136,255,0.12);color:var(--str);}
+.ws-tag.c{background:rgba(204,68,255,0.12);color:var(--cal);}
+.ws-tag.a{background:rgba(255,68,85,0.12);color:var(--abs);}
+.ws-tag.rest{background:rgba(80,80,120,0.15);color:var(--muted);}
+.ws-tag.home{background:rgba(255,170,48,0.12);color:var(--sab);}
+
+/* NAV */
+.wnav{display:grid;grid-template-columns:repeat(7,1fr);background:var(--s1);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:200;}
+.wn{padding:11px 4px 9px;text-align:center;cursor:pointer;border-right:1px solid var(--border);transition:background 0.15s;user-select:none;}
+.wn:last-child{border-right:none;}
+.wn:hover{background:var(--s2);}
+.wn-name{font-family:'Archivo Black',sans-serif;font-size:13px;line-height:1;margin-bottom:2px;color:var(--dim);transition:color 0.15s;}
+.wn-date{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:0.05em;color:var(--muted);margin-bottom:2px;}
+.wn-focus{font-family:'JetBrains Mono',monospace;font-size:6.5px;letter-spacing:0.04em;color:var(--muted);text-transform:uppercase;line-height:1.3;}
+.wn.rest .wn-name{opacity:0.3;}
+.wn.active .wn-name{color:var(--text);}
+.wn.active{border-bottom:3px solid;margin-bottom:-2px;}
+.wn.d-lun.active{color:var(--lun);border-color:var(--lun);}
+.wn.d-mar.active{color:var(--mar);border-color:var(--mar);}
+.wn.d-mie.active{color:var(--mie);border-color:var(--mie);}
+.wn.d-jue.active{color:var(--jue);border-color:var(--jue);}
+.wn.d-vie.active{color:var(--vie);border-color:var(--vie);}
+.wn.d-sab.active{color:var(--sab);border-color:var(--sab);}
+.wn.d-dom.active{color:var(--dom);border-color:var(--dom);}
+
+/* PANELS */
+.panel{display:none;}
+.panel.active{display:block;animation:fadeUp 0.28s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* HERO */
+.hero{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.hero-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:5px;}
+.hero-title{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,3.2vw,34px);line-height:1;letter-spacing:-0.01em;}
+.hero-sub{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.5;}
+.badges{display:flex;flex-wrap:wrap;gap:4px;padding-top:4px;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.09em;text-transform:uppercase;padding:3px 7px;border:1px solid;}
+.badge.mob{color:var(--mob);border-color:rgba(245,160,32,0.3);background:rgba(245,160,32,0.06);}
+.badge.str{color:var(--str);border-color:rgba(68,136,255,0.3);background:rgba(68,136,255,0.06);}
+.badge.cal{color:var(--cal);border-color:rgba(204,68,255,0.3);background:rgba(204,68,255,0.06);}
+.badge.flex{color:var(--flex);border-color:rgba(34,221,170,0.3);background:rgba(34,221,170,0.06);}
+.badge.abs{color:var(--abs);border-color:rgba(255,68,85,0.3);background:rgba(255,68,85,0.06);}
+.badge.run{color:var(--run);border-color:rgba(68,204,255,0.3);background:rgba(68,204,255,0.06);}
+.badge.home{color:var(--sab);border-color:rgba(255,170,48,0.3);background:rgba(255,170,48,0.06);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--border);}
+.st{padding:10px;text-align:center;border-right:1px solid var(--border);}
+.st:last-child{border-right:none;}
+.st-v{font-family:'Archivo Black',sans-serif;font-size:16px;line-height:1;}
+.st-l{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);margin-top:2px;}
+
+/* ORDER */
+.order{display:flex;align-items:center;gap:3px;padding:9px 18px;background:var(--s2);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.o-s{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.06em;padding:3px 8px;background:var(--s3);border:1px solid var(--border);color:var(--dim);white-space:nowrap;}
+.o-a{color:var(--muted);font-size:9px;}
+
+/* PROG BANNER */
+.prog{margin:14px 18px 0;padding:11px 14px;background:rgba(68,136,255,0.05);border:1px solid rgba(68,136,255,0.18);border-left:3px solid var(--str);}
+.prog-title{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--str);margin-bottom:8px;}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px;}
+.pi{background:var(--s3);border:1px solid var(--border2);padding:7px 9px;}
+.pi-name{font-size:10.5px;color:var(--text);font-weight:600;margin-bottom:3px;}
+.pi-wt{font-family:'JetBrains Mono',monospace;font-size:9.5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.old-w{color:var(--muted);text-decoration:line-through;}
+.new-w{color:var(--new);font-weight:500;}
+.same-w{color:var(--mob);font-weight:500;}
+.pi-arr{color:var(--muted);font-size:8px;}
+.pi-note{font-size:8.5px;color:var(--dim);margin-top:2px;}
+
+/* ABS TRACKER */
+.abs-track{margin:10px 18px 0;padding:9px 12px;background:rgba(255,68,85,0.05);border:1px solid rgba(255,68,85,0.18);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.at-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--abs);margin-right:3px;white-space:nowrap;}
+.at-pip{font-family:'JetBrains Mono',monospace;font-size:8.5px;padding:3px 7px;border:1px solid var(--border2);color:var(--muted);}
+.at-pip.today{background:var(--abs);color:white;border-color:var(--abs);}
+.at-pip.done{border-color:rgba(255,68,85,0.4);color:var(--abs);}
+.at-pip.skip{opacity:0.25;}
+
+/* SECTION */
+.sec{border-bottom:1px solid var(--border);}
+.sec-hdr{padding:14px 18px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none;}
+.sec-hdr:hover{background:var(--s2);}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;padding:2px 7px;border:1px solid;margin-bottom:5px;display:inline-block;}
+.sec-tag.mob{color:var(--mob);border-color:rgba(245,160,32,0.35);background:rgba(245,160,32,0.07);}
+.sec-tag.str{color:var(--str);border-color:rgba(68,136,255,0.35);background:rgba(68,136,255,0.07);}
+.sec-tag.cal{color:var(--cal);border-color:rgba(204,68,255,0.35);background:rgba(204,68,255,0.07);}
+.sec-tag.flex{color:var(--flex);border-color:rgba(34,221,170,0.35);background:rgba(34,221,170,0.07);}
+.sec-tag.abs{color:var(--abs);border-color:rgba(255,68,85,0.35);background:rgba(255,68,85,0.07);}
+.sec-tag.run{color:var(--run);border-color:rgba(68,204,255,0.35);background:rgba(68,204,255,0.07);}
+.sec-title{font-family:'Archivo Black',sans-serif;font-size:15px;letter-spacing:-0.01em;}
+.sec-meta{font-size:10.5px;color:var(--dim);margin-top:2px;}
+.sec-r{display:flex;align-items:center;gap:7px;}
+.sec-time{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--muted);}
+.chev{font-size:9px;color:var(--muted);transition:transform 0.2s;}
+.sec.open .chev{transform:rotate(180deg);}
+.sec-body{display:none;}
+.sec.open .sec-body{display:block;}
+
+/* SCI */
+.sci{margin:0 18px 10px;padding:10px 13px;font-size:11px;color:var(--dim);line-height:1.6;}
+.sci strong{color:var(--text);}
+.sci .sl{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px;}
+.sci.info{background:rgba(68,136,255,0.05);border:1px solid rgba(68,136,255,0.18);border-left:3px solid var(--str);}
+.sci.info .sl{color:var(--str);}
+.sci.warn{background:rgba(255,68,85,0.05);border:1px solid rgba(255,68,85,0.18);border-left:3px solid var(--abs);}
+.sci.warn .sl{color:var(--abs);}
+.sci.mob-n{background:rgba(245,160,32,0.05);border:1px solid rgba(245,160,32,0.18);border-left:3px solid var(--mob);}
+.sci.mob-n .sl{color:var(--mob);}
+.sci.good{background:rgba(34,221,170,0.05);border:1px solid rgba(34,221,170,0.18);border-left:3px solid var(--flex);}
+.sci.good .sl{color:var(--flex);}
+.sci.cal-n{background:rgba(204,68,255,0.05);border:1px solid rgba(204,68,255,0.18);border-left:3px solid var(--cal);}
+.sci.cal-n .sl{color:var(--cal);}
+.sci.home-n{background:rgba(255,170,48,0.05);border:1px solid rgba(255,170,48,0.18);border-left:3px solid var(--sab);}
+.sci.home-n .sl{color:var(--sab);}
+
+/* EX */
+.ex-list{padding:0 18px 12px;display:flex;flex-direction:column;gap:6px;}
+.ex{background:var(--s2);border:1px solid var(--border);overflow:hidden;transition:border-color 0.15s;}
+.ex:hover{border-color:var(--border2);}
+.ex.t-mob{border-left:2px solid var(--mob);}
+.ex.t-str{border-left:2px solid var(--str);}
+.ex.t-cal{border-left:2px solid var(--cal);}
+.ex.t-flex{border-left:2px solid var(--flex);}
+.ex.t-abs{border-left:2px solid var(--abs);}
+.ex.t-run{border-left:2px solid var(--run);}
+.ex.new-ex{border-left:2px solid var(--new);}
+.ex.up-ex{border-left:2px solid var(--mob);}
+.ex-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 13px;cursor:pointer;align-items:center;}
+.ex-name{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--text);}
+.ntag{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:0.07em;padding:2px 5px;margin-left:5px;vertical-align:middle;}
+.ntag.new{color:var(--new);border:1px solid rgba(170,255,68,0.4);}
+.ntag.up{color:var(--mob);border:1px solid rgba(245,160,32,0.4);}
+.ntag.same{color:var(--dim);border:1px solid rgba(120,120,162,0.4);}
+.ntag.key{color:var(--cal);border:1px solid rgba(204,68,255,0.4);}
+.ex-pills{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.pill{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.05em;padding:2px 6px;background:var(--s3);border:1px solid var(--border2);color:var(--dim);}
+.pill.hl{background:rgba(255,255,255,0.06);color:var(--text);border-color:var(--border2);}
+.pill.up{background:rgba(245,160,32,0.08);color:var(--mob);border-color:rgba(245,160,32,0.28);}
+.pill.key{background:rgba(204,68,255,0.08);color:var(--cal);border-color:rgba(204,68,255,0.28);}
+.pill.new{background:rgba(170,255,68,0.08);color:var(--new);border-color:rgba(170,255,68,0.28);}
+.ex-r{text-align:right;flex-shrink:0;}
+.ex-sets{font-family:'Archivo Black',sans-serif;font-size:14px;line-height:1;}
+.ex-muscle{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:0.06em;}
+.ex-chev{font-size:8px;color:var(--muted);transition:transform 0.2s;display:block;margin-top:2px;}
+.ex.open .ex-chev{transform:rotate(180deg);}
+.ex-det{display:none;border-top:1px solid var(--border);background:var(--s1);}
+.ex.open .ex-det{display:block;}
+.dg{display:grid;grid-template-columns:1fr 1fr;}
+.dc{padding:12px 14px;}
+.dc:first-child{border-right:1px solid var(--border);}
+.dc h4{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.dc p,.dc li{font-size:11px;color:var(--dim);line-height:1.65;}
+.dc ul{padding-left:12px;}
+.dc li{margin-bottom:2px;}
+.dc strong{color:var(--text);font-weight:600;}
+.vlink{display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.07em;color:var(--run);text-decoration:none;border:1px solid rgba(68,204,255,0.33);padding:3px 8px;margin-top:7px;transition:all 0.15s;}
+.vlink:hover{background:var(--run);color:#000;}
+.vlink::before{content:'▶';font-size:7px;}
+
+/* CREATINE */
+.cr{margin:12px 18px;padding:10px 14px;background:rgba(170,255,68,0.04);border:1px solid rgba(170,255,68,0.16);border-left:3px solid var(--new);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.cr-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--new);white-space:nowrap;}
+.cr p{font-size:11px;color:var(--dim);line-height:1.5;}
+.cr strong{color:var(--text);}
+
+/* REST */
+.rest-blk{padding:50px 24px;text-align:center;}
+.rest-blk h2{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--muted);margin-bottom:10px;}
+.rest-blk p{font-size:12px;color:var(--muted);line-height:1.7;max-width:400px;margin:0 auto;}
+
+@media(max-width:640px){
+  .wnav{grid-template-columns:repeat(4,1fr);}
+  .week-sum{grid-template-columns:repeat(4,1fr);}
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .dg{grid-template-columns:1fr;}
+  .dc:first-child{border-right:none;border-bottom:1px solid var(--border);}
+  .prog-grid{grid-template-columns:repeat(2,1fr);}
+  .wn-focus{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="mast-lbl">// Plan Semanal · Semana 3</div>
+  <h1 class="mast-h1">30 MAR –<br>5 ABR 2026</h1>
+  <p class="mast-sub">Semana 3 · Consolidación de pesos (+1–2 reps) · Dominada asistida baja a <strong>60 kg</strong> · Compuestos +5 kg · Mancuernas +2.5 kg · Ab Wheel rango progresivo. Clic en cada ejercicio para cues + demo.</p>
+</div>
+
+<!-- WEEK OVERVIEW -->
+<div class="week-sum">
+  <div class="ws"><div class="ws-day" style="color:var(--lun)">LUN</div><div class="ws-date">30 Mar</div><div class="ws-tags"><span class="ws-tag s">Espalda</span><span class="ws-tag r">Run</span><span class="ws-tag a">Abs</span></div></div>
+  <div class="ws"><div class="ws-day" style="color:var(--mar)">MAR</div><div class="ws-date">1 Abr</div><div class="ws-tags"><span class="ws-tag s">Piernas</span><span class="ws-tag a">Abs</span></div></div>
+  <div class="ws"><div class="ws-day" style="color:var(--mie)">MIÉ</div><div class="ws-date">2 Abr</div><div class="ws-tags"><span class="ws-tag rest">Descanso</span></div></div>
+  <div class="ws"><div class="ws-day" style="color:var(--jue)">JUE</div><div class="ws-date">3 Abr</div><div class="ws-tags"><span class="ws-tag s">Pecho</span><span class="ws-tag r">Run</span><span class="ws-tag a">Abs</span></div></div>
+  <div class="ws"><div class="ws-day" style="color:var(--vie)">VIE</div><div class="ws-date">4 Abr</div><div class="ws-tags"><span class="ws-tag s">Isquios</span><span class="ws-tag c">Calist.</span><span class="ws-tag g">Flex.</span></div></div>
+  <div class="ws"><div class="ws-day" style="color:var(--sab)">SÁB</div><div class="ws-date">5 Abr</div><div class="ws-tags"><span class="ws-tag home">Casa</span><span class="ws-tag c">Calist.</span><span class="ws-tag r">Run</span><span class="ws-tag g">Yoga</span></div></div>
+  <div class="ws"><div class="ws-day" style="color:var(--dom)">DOM</div><div class="ws-date">6 Abr</div><div class="ws-tags"><span class="ws-tag g">Yoga</span><span class="ws-tag a">Abs</span></div></div>
+</div>
+
+<!-- NAV -->
+<div class="wnav">
+  <div class="wn d-lun active" onclick="show('lun')"><div class="wn-name">LUN</div><div class="wn-date">30 Mar</div><div class="wn-focus">Espalda<br>Tríceps+Run</div></div>
+  <div class="wn d-mar" onclick="show('mar')"><div class="wn-name">MAR</div><div class="wn-date">1 Abr</div><div class="wn-focus">Cuádriceps<br>Glúteos</div></div>
+  <div class="wn d-mie rest" onclick="show('mie')"><div class="wn-name">MIÉ</div><div class="wn-date">2 Abr</div><div class="wn-focus">Descanso</div></div>
+  <div class="wn d-jue" onclick="show('jue')"><div class="wn-name">JUE</div><div class="wn-date">3 Abr</div><div class="wn-focus">Pecho<br>Hombros+Run</div></div>
+  <div class="wn d-vie" onclick="show('vie')"><div class="wn-name">VIE</div><div class="wn-date">4 Abr</div><div class="wn-focus">Isquios<br>Glúteos+Cal.</div></div>
+  <div class="wn d-sab" onclick="show('sab')"><div class="wn-name">SÁB</div><div class="wn-date">5 Abr</div><div class="wn-focus">Casa · Calist.<br>Yoga+Run</div></div>
+  <div class="wn d-dom" onclick="show('dom')"><div class="wn-name">DOM</div><div class="wn-date">6 Abr</div><div class="wn-focus">Yoga<br>Movilidad</div></div>
+</div>
+
+<!-- ═══════════════════════ LUNES 30 ═══════════════════════ -->
+<div id="lun" class="panel active">
+  <div class="hero">
+    <div><div class="hero-lbl" style="color:var(--lun)">Lunes 30 Marzo · Día 1/5 · Semana 3</div>
+    <div class="hero-title">Espalda + Tríceps</div>
+    <div class="hero-sub">+ Calistenia · + Abs · + Run · Dominada baja a 60kg · 85–90 min</div></div>
+    <div class="badges"><span class="badge mob">Movilidad</span><span class="badge str">Fuerza</span><span class="badge cal">Calistenia</span><span class="badge abs">Abs</span><span class="badge run">Run</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="st-v">~88'</div><div class="st-l">Tiempo</div></div>
+    <div class="st"><div class="st-v">8</div><div class="st-l">Ejercicios</div></div>
+    <div class="st"><div class="st-v">60kg</div><div class="st-l">Banda asist. ↓</div></div>
+    <div class="st"><div class="st-v">+1-2rep</div><div class="st-l">Todos ej.</div></div>
+    <div class="st"><div class="st-v">Abs×1</div><div class="st-l">Día 1/5</div></div>
+  </div>
+  <div class="order">
+    <div class="o-s">1·Movilidad 10'</div><div class="o-a">→</div>
+    <div class="o-s">2·Calistenia 15'</div><div class="o-a">→</div>
+    <div class="o-s">3·Espalda+Tríceps 40'</div><div class="o-a">→</div>
+    <div class="o-s">4·Abs 12'</div><div class="o-a">→</div>
+    <div class="o-s">5·Run+Stretches</div>
+  </div>
+  <div class="prog">
+    <div class="prog-title">📈 Pesos semana 3 — Lunes</div>
+    <div class="prog-grid">
+      <div class="pi"><div class="pi-name">Jalón al Pecho</div><div class="pi-wt"><span class="same-w">42.5kg</span></div><div class="pi-note">→ 3×9–10 reps (+1-2)</div></div>
+      <div class="pi"><div class="pi-name">T-Bar Row</div><div class="pi-wt"><span class="same-w">22.5kg</span></div><div class="pi-note">→ 3×9–10 reps</div></div>
+      <div class="pi"><div class="pi-name">Remo Cable</div><div class="pi-wt"><span class="same-w">37.5kg</span></div><div class="pi-note">→ 3×9–10 reps</div></div>
+      <div class="pi"><div class="pi-name">Face Pulls</div><div class="pi-wt"><span class="same-w">16kg</span></div><div class="pi-note">→ 3×16 reps (+1)</div></div>
+      <div class="pi"><div class="pi-name">Skull Crushers</div><div class="pi-wt"><span class="same-w">5kg</span></div><div class="pi-note">→ 3×11 reps (+1)</div></div>
+      <div class="pi"><div class="pi-name">Cuerda Tríceps</div><div class="pi-wt"><span class="same-w">22.5kg</span></div><div class="pi-note">→ 3×11 reps (+1)</div></div>
+    </div>
+  </div>
+  <div class="abs-track">
+    <span class="at-lbl">Hollow hold semana 3:</span>
+    <span class="at-pip today">LUN 33s</span>
+    <span class="at-pip">MAR 36s</span>
+    <span class="at-pip skip">MIÉ —</span>
+    <span class="at-pip">JUE 40s</span>
+    <span class="at-pip">VIE 44s</span>
+    <span class="at-pip">SÁB 38s·casa</span>
+    <span class="at-pip">DOM 24s</span>
+  </div>
+
+  <!-- MOVILIDAD -->
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag mob">Movilidad · 10'</span><div class="sec-title">Pre-Sesión — Articulaciones críticas</div><div class="sec-meta">Dinámica · Longevidad · Hombros + columna + caderas</div></div><div class="sec-r"><div class="sec-time">10'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">World's Greatest Stretch</div><div class="ex-pills"><span class="pill hl">5 reps/lado · 2–3s en posiciones extremas</span><span class="pill">Caderas · T-spine · Isquios · Tobillos</span></div></div><div class="ex-r"><div class="ex-sets">5/lado</div><div class="ex-muscle">Full body</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Semana 3 — más profundo</h4><p>Llevas 2 semanas haciendo este ejercicio — notarás que el rango ya es mayor que el primer lunes. Ese es el progreso de movilidad. Esta semana: mantén 3s en cada posición extrema.</p><a class="vlink" href="https://www.youtube.com/results?search_query=world+greatest+stretch+deep+mobility" target="_blank">Ver demo</a></div><div class="dc"><h4>Por qué longevidad</h4><p>6 patrones en 1 rep. La pérdida de rotación torácica y de cadera son marcadores tempranos de envejecimiento acelerado. 3 semanas de práctica diaria ya produce cambios medibles en el tejido conectivo.</p></div></div></div>
+      </div>
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Shoulder CARs + Band Pull-Aparts</div><div class="ex-pills"><span class="pill hl">5 CARs/brazo · 2×15 pull-aparts</span><span class="pill">Salud hombro · Activación escapular pre-tirón</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Hombros</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>No saltarte nunca</h4><p>3 semanas de CARs diarios = cartílago glenohumeral mejor nutrido. El flujo sinovial que generan los CARs es el único mecanismo de nutrición del cartílago articular — no tiene vascularización.</p><a class="vlink" href="https://www.youtube.com/results?search_query=shoulder+CARs+joint+health+synovial" target="_blank">Ver demo</a></div><div class="dc"><h4>Pull-aparts</h4><p>Activan trapecio inferior y deltoides posterior antes de tirar. Sin esto, los tiradores de espalda sin calentamiento escapular son uno de los caminos más directos al impingement.</p></div></div></div>
+      </div>
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Cat-Cow + Extensión torácica</div><div class="ex-pills"><span class="pill hl">10 reps · 3s hold en extensión</span><span class="pill">Columna · Postura · Longevidad</span></div></div><div class="ex-r"><div class="ex-sets">10</div><div class="ex-muscle">Columna</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Semana 3</h4><p>¿Notas más rango en la extensión torácica que hace 2 semanas? Si llegas más atrás que el primer día — el tejido está respondiendo. Sigue añadiendo 1–2 reps cada semana.</p><a class="vlink" href="https://www.youtube.com/results?search_query=cat+cow+thoracic+extension+range+improvement" target="_blank">Ver demo</a></div><div class="dc"><h4>Longevidad</h4><p>La cifosis torácica (joroba) es el problema postural nº1 del envejecimiento. 3 semanas de extensión diaria ya frena el proceso. Será un hábito de por vida si lo mantienes.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- CALISTENIA -->
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag cal">Calistenia · Semana 3 · 🔑 Hito</span><div class="sec-title">Dominada asistida baja a 60 kg — Gran paso</div><div class="sec-meta">-5kg de asistencia · Sistema nervioso fresco · Antes de fuerza · 15 min</div></div><div class="sec-r"><div class="sec-time">15'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci cal-n"><div class="sl">🔑 Hito semana 3 — Banda 60kg</div><strong>Bajas de 65kg a 60kg de asistencia.</strong> Esto significa que tu cuerpo soporta 5kg más de su propio peso en cada rep. Científicamente: has ganado suficiente fuerza de lats, bíceps y core para reducir la asistencia. El dead hang objetivo sube a 35s esta semana. La excéntrica sigue en 5s.</div>
+      <div class="ex-list">
+        <div class="ex t-cal" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Dead Hang <span class="ntag up">Objetivo 35s ↑</span></div><div class="ex-pills"><span class="pill hl key">3 × objetivo 35s</span><span class="pill up">+5s vs semana pasada</span><span class="pill">Apunta los segundos reales</span></div></div><div class="ex-r"><div class="ex-sets">3×35s</div><div class="ex-muscle">Agarre</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Mapa de progresión</h4><p>S1: 25s · S2: 30s · <strong>S3: 35s</strong> · S4: 40s · S5: 45s · S6: 50s · S7: 55s · S8: 60s → reduce banda a 50kg<br><br>Apunta los segundos reales cada lunes. La tendencia semanal es lo que importa.</p><a class="vlink" href="https://www.youtube.com/results?search_query=dead+hang+35+seconds+grip+training" target="_blank">Ver demo</a></div><div class="dc"><h4>Si el agarre cede antes</h4><ul><li>Toalla enrollada en barra → más difícil pero entrena el agarre más rápido</li><li>Grease the groove: dead hang corto (15s) múltiples veces al día</li><li>¿Hombros suben? → deprímelos activamente</li></ul></div></div></div>
+        </div>
+        <div class="ex t-cal" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Scapular Pull-Ups <span class="ntag up">Hold 3s esta semana ↑</span></div><div class="ex-pills"><span class="pill hl key">3×10 · hold 3s arriba</span><span class="pill up">+1s vs semana pasada</span><span class="pill">Control escapular</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Escápulas</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión holds</h4><p>S1: 1s · S2: 2s · <strong>S3: 3s</strong> · Cuando 3×10 con 3s sea cómodo → inicias dominadas negativas sin banda como ejercicio principal. Esto ocurrirá aproximadamente en S4–S5.</p><a class="vlink" href="https://www.youtube.com/results?search_query=scapular+pull+up+3+second+hold" target="_blank">Ver demo</a></div><div class="dc"><h4>Técnica</h4><ul><li>Codos NUNCA se doblan</li><li>Solo las escápulas se deprimen</li><li>Cuerpo sube 5–8 cm</li><li>3s en el pico — cuenta en voz baja</li><li>Bajada controlada — no te dejes caer</li></ul></div></div></div>
+        </div>
+        <div class="ex t-cal" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Dominada Asistida <span class="ntag key">60kg banda ↓ — Hito</span></div><div class="ex-pills"><span class="pill hl key">4×4–5 reps · excéntrica 5s · banda 60kg</span><span class="pill key">-5kg asistencia vs semanas anteriores</span></div></div><div class="ex-r"><div class="ex-sets">4×5</div><div class="ex-muscle">Dorsales</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>⚠ Nota importante</h4><p>Con 60kg de asistencia soportas 5kg más de tu propio peso que antes. <strong>Es muy posible que no completes 5 reps limpias en todas las series</strong> — y eso está bien. Si completas 4×4, eso es progreso. Nunca sacrifiques la técnica para llegar a 5 reps.</p><a class="vlink" href="https://www.youtube.com/results?search_query=band+assisted+pull+up+60kg+new+band" target="_blank">Ver demo</a></div><div class="dc"><h4>Si es demasiado difícil</h4><p>Opción A: Vuelve a 65kg esta semana y baja a 60kg la semana que viene.<br>Opción B: Haz 4×3 con 60kg + 1 serie final con 65kg.<br><br>Lo importante: la excéntrica de 5s sigue siendo lo más valioso. Una bajada lenta de 5s vale más que 3 reps rápidas.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUERZA -->
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag str">Fuerza · Espalda + Tríceps</span><div class="sec-title">Mismo peso — Más reps</div><div class="sec-meta">Consolidación · +1–2 reps en cada ejercicio · 40 min</div></div><div class="sec-r"><div class="sec-time">40'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci info"><div class="sl">📈 Estrategia semana 3 — Doble progresión</div><strong>Mismo peso, más reps.</strong> Cuando llegas a 3×10 en todos los ejercicios con buena técnica → la semana que viene subes 2.5kg y vuelves a 3×8. Este es el método de doble progresión — más seguro y efectivo que subir peso cada semana.</div>
+      <div class="ex-list">
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Rear Delt Fly Machine <span class="ntag same">25kg · consolida</span></div><div class="ex-pills"><span class="pill hl">25kg · 3×9</span><span class="pill">¿Técnica perfecta? → semana que viene sube a 27kg</span></div></div><div class="ex-r"><div class="ex-sets">3×9</div><div class="ex-muscle">Delt post.</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Check técnica S3</h4><ul><li>✓ Codos van atrás Y afuera</li><li>✓ 1s apriete en el pico</li><li>✓ 3s de retorno controlado</li><li>✓ Torso completamente inmóvil</li><li>Si todo ✓ con 9 reps → la semana 4 subes a 27kg</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=rear+delt+fly+machine+form+check+perfect" target="_blank">Ver demo</a></div><div class="dc"><h4>Por qué primero siempre</h4><p>El deltoides posterior se fatiga rápido y es pequeño. En fresco da máxima activación. También equilibra la salud del hombro contrarrestando el press del jueves.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Jalón al Pecho <span class="ntag same">42.5kg · +reps</span></div><div class="ex-pills"><span class="pill hl">42.5kg · 3×9–10</span><span class="pill">Semana pasada: 3×8</span><span class="pill">Dorsales · Bíceps</span></div></div><div class="ex-r"><div class="ex-sets">3×9</div><div class="ex-muscle">Espalda</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Doble progresión</h4><p>S2: 42.5kg × 3×8. S3: 42.5kg × 3×9–10. S4: 45kg × 3×8. Cuando llegues a 3×10 con buena técnica → sube 2.5kg la semana siguiente.</p><a class="vlink" href="https://www.youtube.com/results?search_query=lat+pulldown+double+progression+method" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Agarre ligeramente más ancho que hombros</li><li>15° inclinación atrás</li><li>Codos hacia abajo y atrás</li><li>Estiramiento completo arriba — no cortes el rango</li></ul></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">T-Bar Row <span class="ntag same">22.5kg · +reps</span></div><div class="ex-pills"><span class="pill hl">22.5kg · 3×9–10</span><span class="pill">Espalda media · Romboides</span></div></div><div class="ex-r"><div class="ex-sets">3×9</div><div class="ex-muscle">Espalda media</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Bisagra a 45° — no erguida</li><li>Codos cerca del cuerpo</li><li>Aprieta escápulas al subir</li><li>Sin momentum</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=t+bar+row+double+progression" target="_blank">Ver demo</a></div><div class="dc"><h4>Si llegas a 3×10</h4><p>Semana que viene: 25kg × 3×8. No subas antes de llegar a 10 reps limpias en todas las series.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Remo Cable <span class="ntag same">37.5kg · +reps</span></div><div class="ex-pills"><span class="pill hl">37.5kg · 3×9–10</span><span class="pill">Espalda media · Dorsales</span></div></div><div class="ex-r"><div class="ex-sets">3×9</div><div class="ex-muscle">Espalda</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Erguida, sin balanceo de torso</li><li>Codos atrás pegados a costillas</li><li>Estiramiento completo al frente entre reps</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=seated+cable+row+progressive+overload" target="_blank">Ver demo</a></div><div class="dc"><h4>S4 plan</h4><p>Si completas 37.5kg × 3×10 esta semana → S4: 40kg × 3×8. Progresando bien.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Face Pulls <span class="ntag same">16kg · +1 rep</span></div><div class="ex-pills"><span class="pill hl">16kg · 3×16</span><span class="pill">Salud hombro · Siempre ligero</span></div></div><div class="ex-r"><div class="ex-sets">3×16</div><div class="ex-muscle">Salud hombro</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Cable a altura de cara, cuerda</li><li>Codos altos y abiertos al tirar</li><li>Termina con rotación externa completa</li><li>Peso siempre ligero — es correctivo</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=face+pulls+rotator+cuff+health" target="_blank">Ver demo</a></div><div class="dc"><h4>Imprescindible siempre</h4><p>No hay semana en que debas saltarte los face pulls. Contrarrestar el press del jueves es lo que te mantiene libre de lesión de hombro a largo plazo.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Skull Crushers <span class="ntag same">5kg · 3×11</span></div><div class="ex-pills"><span class="pill hl">5kg c/mano · 3×11</span><span class="pill">Semana pasada: 3×10</span><span class="pill">Tríceps cabeza larga</span></div></div><div class="ex-r"><div class="ex-sets">3×11</div><div class="ex-muscle">Tríceps</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Cuándo subir</h4><p>S1: 3×8 · S2: 3×10 · S3: 3×11–12 · S4: 6kg × 3×8. Cuando llegues a 12 reps limpias → subes a 6kg la semana siguiente.</p><a class="vlink" href="https://www.youtube.com/results?search_query=skull+crushers+progression+elbow+health" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Brazos superiores verticales y fijos siempre</li><li>Solo codos se doblan</li><li>Baja a orejas: 2s abajo</li><li>Si duele el codo → reduce rango, no peso</li></ul></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Cuerda Tríceps <span class="ntag same">22.5kg · +1 rep</span></div><div class="ex-pills"><span class="pill hl">22.5kg · 3×11</span><span class="pill">Tríceps cabeza lateral</span></div></div><div class="ex-r"><div class="ex-sets">3×11</div><div class="ex-muscle">Tríceps</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>S4 plan</h4><p>Si completas 3×12 esta semana con buena técnica → S4: 25kg × 3×8.</p><a class="vlink" href="https://www.youtube.com/results?search_query=tricep+rope+pushdown+double+progression" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Codos pegados — no se mueven</li><li>Rota muñecas afuera al fondo</li><li>3s excéntrica de vuelta</li></ul></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Bench Dips — Bodyweight finisher</div><div class="ex-pills"><span class="pill hl">BW · 3×fallo</span><span class="pill">¿Llegaste a 15+ reps? → añade disco esta semana</span></div></div><div class="ex-r"><div class="ex-sets">3×fallo</div><div class="ex-muscle">Tríceps</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión</h4><p>Si semana pasada llegaste a 15+ reps en la primera serie → hoy añade disco de 5–10kg encima de los muslos. Si no → sigue con bodyweight hasta llegar a 15.</p></div><div class="dc"><h4>Al final siempre</h4><p>El trabajo al fallo siempre va último. Preserva la energía y el sistema nervioso para los compuestos de espalda.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABS -->
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag abs">Abdominales · Día 1/5 · S3</span><div class="sec-title">Core — Ab Wheel Rango Progresivo</div><div class="sec-meta">Dead bug · Hollow 33s · Plank · Ab Wheel rango mayor · 12 min</div></div><div class="sec-r"><div class="sec-time">12'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci info"><div class="sl">📈 Semana 3 de ab wheel</div><strong>Esta semana el ab wheel amplía el rango.</strong> Si la semana pasada manejaste 35–40cm sin que el lumbar se hundiera, esta semana intenta 45–50cm. El rango es la variable de progresión principal del ab wheel durante el primer mes.</div>
+      <div class="ex-list">
+        <div class="ex t-abs" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Dead Bug — 3×10</div><div class="ex-pills"><span class="pill hl">3×10 · 5s extensión esta semana</span><span class="pill up">Más lento que semanas anteriores</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Core profundo</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión S3</h4><p>S1: 4s extensión · S2: 4s · <strong>S3: 5s extensión</strong>. Más lento = mayor tiempo bajo tensión del transverso abdominal = más adaptación por rep. Si 5s es imposible, mantén 4s.</p><a class="vlink" href="https://www.youtube.com/results?search_query=dead+bug+5+second+tempo+core" target="_blank">Ver demo</a></div><div class="dc"><h4>¿Notando mejora?</h4><p>Después de 2 semanas, el lumbar debería quedarse abajo más fácilmente. Si no, es señal de que el transverso sigue trabajando — la adaptación viene. La neurológica tarda 2–3 semanas, la estructural 4–6.</p></div></div></div>
+        </div>
+        <div class="ex t-abs" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Hollow Body Hold — 33s</div><div class="ex-pills"><span class="pill hl up">3×33s · semana 3 empieza en 33s</span><span class="pill">+3s vs inicio semana pasada (30s)</span></div></div><div class="ex-r"><div class="ex-sets">3×33s</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión semanal</h4><p>LUN 33s → MAR 36s → JUE 40s → VIE 44s → SÁB 38s → DOM 24s<br>Semana 4: empieza en 36–38s el lunes. Objetivo semana 8: 60s.</p></div><div class="dc"><h4>Calidad</h4><p>Lumbar plana en el suelo = posición correcta. Si se despega en algún momento → las piernas suben más alto (posición más fácil) hasta mantener la forma. <strong>Forma > tiempo.</strong></p></div></div></div>
+        </div>
+        <div class="ex t-abs" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Plank + Side Plank con Hip Dip</div><div class="ex-pills"><span class="pill hl">Front: 2×45s · Hip dip: 2×10/lado</span><span class="pill">+5s plank · mismo hip dips</span></div></div><div class="ex-r"><div class="ex-sets">6 sets</div><div class="ex-muscle">Core completo</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión</h4><p>Front plank: 40s (S2) → 45s (S3). Hip dips: 10/lado mantenemos esta semana — foco en calidad. Cuando 10 dips sean fáciles y rápidos → subes a 12.</p><a class="vlink" href="https://www.youtube.com/results?search_query=plank+progression+side+plank+hip+dip" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Glúteos + abdomen + cuádriceps a la vez</li><li>Cuerpo en línea recta</li><li>Hip dips: controlados, no rápidos</li></ul></div></div></div>
+        </div>
+        <div class="ex new-ex" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Ab Wheel Rollout <span class="ntag new">Rango 45–50cm S3</span></div><div class="ex-pills"><span class="pill hl new">3×6–8 reps · rango 45–50cm</span><span class="pill new">+10cm vs semana pasada si forma es perfecta</span></div></div><div class="ex-r"><div class="ex-sets">3×7</div><div class="ex-muscle">Core total</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Semana 3 del ab wheel</h4><ul><li>S1: 30–35cm sin hundimiento lumbar</li><li>S2: 35–40cm</li><li><strong>S3: 45–50cm objetivo</strong></li><li>S4: 55–60cm</li><li>S5–6: rollout completo desde rodillas</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=ab+wheel+rollout+week+3+range+50cm" target="_blank">Ver demo</a></div><div class="dc"><h4>Regla absoluta</h4><p><strong>El lumbar NUNCA se hunde.</strong> Si se hunde en cualquier punto del rango → has ido demasiado lejos. Vuelve 5cm y trabaja ese rango hasta que sea perfecto. El ab wheel con mala forma es uno de los ejercicios más lesivos para la columna.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUN -->
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag run">Run · Zona 2</span><div class="sec-title">Run post-fuerza · Oxidación grasa máxima</div><div class="sec-meta">Glucógeno agotado = grasa visceral atacada directamente</div></div><div class="sec-r"><div class="sec-time">15'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-run" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Run Zona 2 · Ritmo conversacional · Runna</div><div class="ex-pills"><span class="pill hl">FC 60–70% · puedes hablar = correcto</span><span class="pill">Grasa visceral · Post-fuerza = máxima oxidación</span></div></div><div class="ex-r"><div class="ex-sets">Runna</div><div class="ex-muscle">Cardio</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Post-run stretches</h4><ul><li>Cuádriceps de pie: 60s/lado</li><li>Pantorrilla + sóleo contra pared: 45s cada</li><li>Low lunge psoas: 60s/lado</li></ul></div><div class="dc"><h4>Semana 3 de running</h4><p>¿Notas que el mismo ritmo se siente más fácil que hace 3 semanas? Eso es la adaptación cardiovascular. Zona 2 consistente 3x/semana produce adaptaciones mitocondriales medibles en 3–4 semanas.</p></div></div></div>
+      </div>
+    </div>
+    <div class="cr"><div class="cr-lbl">⚡ Creatina</div><p><strong>Post-run</strong> con comida. +500ml agua. Lunes con run = máximo gasto hoy. Prioriza proteína en la cena para síntesis muscular nocturna.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MARTES 1 ABR ═══════════════════════ -->
+<div id="mar" class="panel">
+  <div class="hero">
+    <div><div class="hero-lbl" style="color:var(--mar)">Martes 1 Abril · Día 2/5</div>
+    <div class="hero-title">Cuádriceps + Glúteos</div>
+    <div class="hero-sub">+ Abs · Sin run · Compuestos +5kg · 80–85 min</div></div>
+    <div class="badges"><span class="badge mob">Movilidad</span><span class="badge str">Fuerza</span><span class="badge abs">Abs</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="st-v">~82'</div><div class="st-l">Tiempo</div></div>
+    <div class="st"><div class="st-v">5</div><div class="st-l">Ejercicios</div></div>
+    <div class="st"><div class="st-v">+5kg</div><div class="st-l">Prensa+Hip Thrust</div></div>
+    <div class="st"><div class="st-v">Sin run</div><div class="st-l">Piernas frescas</div></div>
+    <div class="st"><div class="st-v">Abs×2</div><div class="st-l">Día 2/5</div></div>
+  </div>
+  <div class="order">
+    <div class="o-s">1·Movilidad cadera 10'</div><div class="o-a">→</div>
+    <div class="o-s">2·Cuádriceps+Glúteos 45'</div><div class="o-a">→</div>
+    <div class="o-s">3·Abs 12'</div>
+  </div>
+  <div class="prog">
+    <div class="prog-title">📈 Pesos semana 3 — Martes</div>
+    <div class="prog-grid">
+      <div class="pi"><div class="pi-name">Sentadilla Smith</div><div class="pi-wt"><span class="old-w">32.5kg</span><span class="pi-arr">→</span><span class="new-w">35kg</span></div><div class="pi-note">+2.5kg · 4×8</div></div>
+      <div class="pi"><div class="pi-name">Prensa de Piernas</div><div class="pi-wt"><span class="old-w">115kg</span><span class="pi-arr">→</span><span class="new-w">120kg</span></div><div class="pi-note">+5kg · 3×8</div></div>
+      <div class="pi"><div class="pi-name">Hip Thrust</div><div class="pi-wt"><span class="old-w">52.5kg</span><span class="pi-arr">→</span><span class="new-w">57.5kg</span></div><div class="pi-note">+5kg · 3×10</div></div>
+      <div class="pi"><div class="pi-name">Bulgarian Split Squat</div><div class="pi-wt"><span class="old-w">7kg</span><span class="pi-arr">→</span><span class="new-w">9kg</span></div><div class="pi-note">+2kg c/mano · 3×8</div></div>
+      <div class="pi"><div class="pi-name">Nordic Curl</div><div class="pi-wt"><span class="same-w">3×5 neg.</span></div><div class="pi-note">mismo · +1s descenso si puedes</div></div>
+    </div>
+  </div>
+  <div class="abs-track">
+    <span class="at-lbl">Hollow hold:</span>
+    <span class="at-pip done">LUN 33s ✓</span><span class="at-pip today">MAR 36s</span><span class="at-pip skip">MIÉ —</span>
+    <span class="at-pip">JUE 40s</span><span class="at-pip">VIE 44s</span><span class="at-pip">SÁB 38s</span><span class="at-pip">DOM 24s</span>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag mob">Movilidad · Tren inferior</span><div class="sec-title">Activación glúteos + Prep cadera · 10'</div><div class="sec-meta">Glúteos perezosos = lumbar y quads compensan</div></div><div class="sec-r"><div class="sec-time">10'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">90/90 Hip Switches + fold adelante</div><div class="ex-pills"><span class="pill hl">10 reps · hold 3–5s en posición estrecha</span><span class="pill">Rotación cadera · Prep sentadilla · Longevidad</span></div></div><div class="ex-r"><div class="ex-sets">10</div><div class="ex-muscle">Caderas</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Semana 3</h4><p>¿Más rango en la posición difícil (interna) que hace 2 semanas? El 90/90 con práctica diaria produce cambios medibles en la rotación interna de cadera en 3–4 semanas.</p><a class="vlink" href="https://www.youtube.com/results?search_query=90+90+hip+internal+rotation+improvement" target="_blank">Ver demo</a></div><div class="dc"><h4>Por qué para 35kg de sentadilla</h4><p>La rotación interna de cadera limita directamente la profundidad de sentadilla y el control de rodilla. Con 35kg en la Smith, tener más ROM de cadera permite mejor técnica y mayor activación de glúteos.</p></div></div></div>
+      </div>
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Glute Bridge BW + Unilateral + Clamshells</div><div class="ex-pills"><span class="pill hl">2×15 bilateral · 8 unilateral/lado · 15 clamshells</span><span class="pill">Activación completa antes de 57.5kg hip thrust</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Glúteos</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Añadido: Clamshells</h4><p>Con el hip thrust subiendo a 57.5kg, añade clamshells con banda de resistencia — activa el glúteo medio que el hip thrust principal (glúteo máximo) no cubre directamente. El glúteo medio es crítico para la estabilidad de rodilla.</p><a class="vlink" href="https://www.youtube.com/results?search_query=clamshell+glute+med+activation+warm+up" target="_blank">Ver demo</a></div><div class="dc"><h4>Sentadilla 35kg</h4><p>Con 35kg en Smith, el glúteo medio ya empieza a ser crítico para el control de rodilla durante la sentadilla. Los clamshells lo activan directamente.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag str">Fuerza · Cuádriceps + Glúteos</span><div class="sec-title">Compuestos grandes suben +5kg esta semana</div><div class="sec-meta">Sentadilla +2.5 · Prensa +5 · Hip thrust +5 · Bulgarian +2kg · 45 min</div></div><div class="sec-r"><div class="sec-time">45'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Sentadilla Smith Machine <span class="ntag up">35kg ↑</span></div><div class="ex-pills"><span class="pill hl up">35kg · 4×8</span><span class="pill">+2.5kg · Cuádriceps · Glúteos · Core</span></div></div><div class="ex-r"><div class="ex-sets">4×8</div><div class="ex-muscle">Compuesto</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Barra en trapecio medio, no en el cuello</li><li>Pies ligeramente adelantados (Smith específico)</li><li>Baja a paralelo o más — sin media sentadilla</li><li>Rodillas hacia afuera sobre los pies</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=smith+machine+squat+35kg+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Progresión objetivo</h4><p>35kg (S3) → 37.5kg (S4) → 40kg (S5). A 40kg en Smith, considera hacer una sesión de transición a sentadilla libre — mayor activación de estabilizadores y más beneficio a largo plazo.</p></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Prensa de Piernas <span class="ntag up">120kg ↑</span></div><div class="ex-pills"><span class="pill hl up">120kg · 3×8</span><span class="pill">+5kg · Cuádriceps · Glúteos</span></div></div><div class="ex-r"><div class="ex-sets">3×8</div><div class="ex-muscle">Compuesto</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Pies a anchura de hombros, mitad de plataforma</li><li>No bloquees rodillas arriba</li><li>90° de flexión — rango completo</li><li>Lumbar nunca despegada del asiento</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=leg+press+120kg+progressive+overload" target="_blank">Ver demo</a></div><div class="dc"><h4>120kg es fuerte</h4><p>Progresando muy bien. Si 3×8 se siente controlada → 125kg la semana que viene. La prensa permite carga alta con bajo riesgo — aprovéchalo para construir base de fuerza de piernas.</p></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Bulgarian Split Squat <span class="ntag up">9kg ↑</span></div><div class="ex-pills"><span class="pill hl up">9kg c/mano · 3×8</span><span class="pill">+2kg vs semana pasada · Unilateral</span></div></div><div class="ex-r"><div class="ex-sets">3×8</div><div class="ex-muscle">Unilateral</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>⚠ Subida de 7 a 9kg</h4><p>Es un salto de 2kg por mano. Si se siente demasiado difícil con buena técnica → regresa a 7.5kg o 8kg si los tienes disponibles. La técnica de las 8 reps perfectas es más valiosa que el peso.</p><a class="vlink" href="https://www.youtube.com/results?search_query=bulgarian+split+squat+9kg+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Pie trasero elevado en banco</li><li>Muslo delantero paralelo al suelo abajo</li><li>Rodilla delantera sobre el dedo medio del pie</li><li>Torso ligeramente adelante para más glúteos</li></ul></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hip Thrust con Barra <span class="ntag up">57.5kg ↑</span></div><div class="ex-pills"><span class="pill hl up">57.5kg · 3×10 · 1s hold pico</span><span class="pill">+5kg vs semana pasada · Glúteo máximo</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Glúteos</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Espalda alta en banco, almohadilla en cadera</li><li>Pies planos anchura caderas</li><li>Sube — aprieta glúteos — <strong>1 segundo hold</strong></li><li>No hiperextiendas lumbar</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=barbell+hip+thrust+57kg+glutes" target="_blank">Ver demo</a></div><div class="dc"><h4>Progresión</h4><p>57.5kg (S3) → 60kg (S4) → 62.5kg (S5). Los glúteos son el mayor músculo del cuerpo — pueden soportar cargas muy pesadas. Progresa aquí de forma consistente cada semana.</p></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Nordic Curl — Negativas</div><div class="ex-pills"><span class="pill hl">3×5 negativas · bajada 5–6s</span><span class="pill">Prevención lesión isquios · Running</span></div></div><div class="ex-r"><div class="ex-sets">3×5</div><div class="ex-muscle">Isquios</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión</h4><p>S1: 3×3 · S2: 3×4 · <strong>S3: 3×5</strong> · S4: 4×5 · S5: cuando puedas subir sin manos → primera Nordic Curl completa. El descenso objetivo esta semana: 5–6 segundos.</p><a class="vlink" href="https://www.youtube.com/results?search_query=nordic+hamstring+curl+5+reps+6+seconds" target="_blank">Ver demo</a></div><div class="dc"><h4>Running + Nordic</h4><p>Tercer martes de Nordic curls. A esta altura, la fuerza excéntrica de isquios ya está mejorando. Lo notarás en el running — menor sensación de "tirantez" en los isquios post-run.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag abs">Abdominales · Día 2/5</span><div class="sec-title">Core Post-Piernas</div><div class="sec-meta">Core no fatigado por trabajo de piernas · 12 min</div></div><div class="sec-r"><div class="sec-time">12'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Dead Bug — 3×10 · 5s tempo</div><div class="ex-pills"><span class="pill hl">3×10 · 5s de extensión cada rep</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Core profundo</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Conexión sentadilla</h4><p>El core profundo que entrenas con dead bug estabiliza tu columna en la sentadilla. Con 35kg en Smith, el core ya empieza a ser un factor limitante real — fortalecerlo aquí tiene impacto directo en tu rendimiento.</p></div><div class="dc"><h4>5s extensión</h4><p>Mayor tiempo bajo tensión por rep = más estímulo por menos volumen. 10 reps a 5s > 10 reps a 4s en términos de adaptación del transverso abdominal.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hollow Body Hold — 36s</div><div class="ex-pills"><span class="pill hl up">3×36s · +3s vs lunes</span></div></div><div class="ex-r"><div class="ex-sets">3×36s</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Nota</h4><p>+3s cada día durante la semana. El cuerpo se adapta más rápido de lo que crees cuando el estímulo es diario y consistente. En 5 semanas desde el inicio llegarás a 55–60s.</p></div><div class="dc"><h4>Si no llegas</h4><p>Dobla rodillas y completa el tiempo. Forma > tiempo siempre. Un 36s con piernas dobladas es perfectamente válido — la posición de hollow body es lo que importa, no si las piernas están estiradas.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Plank + Side Plank Hip Dip</div><div class="ex-pills"><span class="pill hl">Front: 2×45s · Hip dip: 2×10/lado</span></div></div><div class="ex-r"><div class="ex-sets">6 sets</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Conexión deadlift viernes</h4><p>Los oblicuos del side plank previenen la flexión lateral de columna bajo carga pesada en el deadlift del viernes. Cada martes de side plank hace tu deadlift más seguro.</p></div><div class="dc"><h4>Cuándo subir</h4><p>Cuando 10 dips sean fáciles y controlados (sin aceleración ni momentum) → semana que viene: 12 dips. Progresión de 2 reps/semana.</p></div></div></div>
+      </div>
+      <div class="ex new-ex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Ab Wheel — Día 2 · rango consolidación</div><div class="ex-pills"><span class="pill hl new">3×7 reps · mismo rango que lunes o +5cm si forma perfecta</span></div></div><div class="ex-r"><div class="ex-sets">3×7</div><div class="ex-muscle">Core total</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Martes</h4><p>Consolida el rango que encontraste el lunes. No fuerces más distancia hoy si no fue perfecta el lunes. La consistencia del rango perfecto es más valiosa que explorar más distancia.</p><a class="vlink" href="https://www.youtube.com/results?search_query=ab+wheel+rollout+consolidation+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Regla</h4><p><strong>Lumbar nunca se hunde.</strong> Si se hunde → 5cm menos de rango. Vuelve al rango donde la posición es perfecta durante toda la rep.</p></div></div></div>
+      </div>
+    </div>
+    <div class="cr"><div class="cr-lbl">⚡ Creatina</div><p><strong>Post-entreno</strong> con comida. Sin run hoy. Día de piernas = síntesis proteica elevada 24–48h. Prioriza proteína en la cena.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MIÉRCOLES 2 ═══════════════════════ -->
+<div id="mie" class="panel">
+  <div class="rest-blk">
+    <h2>MIÉ 2 · DESCANSO</h2>
+    <p>Los músculos no crecen durante el entrenamiento — crecen durante el descanso. Hoy: camina 20–30 min si quieres movimiento, sin entrenamiento estructurado. Come tu objetivo de proteína. Duerme 7–9 horas.<br><br>Creatina: con el desayuno.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ JUEVES 3 ABR ═══════════════════════ -->
+<div id="jue" class="panel">
+  <div class="hero">
+    <div><div class="hero-lbl" style="color:var(--jue)">Jueves 3 Abril · Día 3/5</div>
+    <div class="hero-title">Pecho + Hombros + Bíceps</div>
+    <div class="hero-sub">+ Run + Abs · Bench press 27.5kg · 85–90 min</div></div>
+    <div class="badges"><span class="badge mob">Movilidad</span><span class="badge str">Fuerza</span><span class="badge abs">Abs</span><span class="badge run">Run</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="st-v">~88'</div><div class="st-l">Tiempo</div></div>
+    <div class="st"><div class="st-v">7</div><div class="st-l">Ejercicios</div></div>
+    <div class="st"><div class="st-v">27.5kg</div><div class="st-l">Press banca S3</div></div>
+    <div class="st"><div class="st-v">Run</div><div class="st-l">Post-fuerza</div></div>
+    <div class="st"><div class="st-v">Abs×3</div><div class="st-l">Día 3/5</div></div>
+  </div>
+  <div class="order">
+    <div class="o-s">1·Movilidad hombros 10'</div><div class="o-a">→</div>
+    <div class="o-s">2·Pecho+Hombros+Bíceps 45'</div><div class="o-a">→</div>
+    <div class="o-s">3·Abs 12'</div><div class="o-a">→</div>
+    <div class="o-s">4·Run+Stretches</div>
+  </div>
+  <div class="prog">
+    <div class="prog-title">📈 Pesos semana 3 — Jueves</div>
+    <div class="prog-grid">
+      <div class="pi"><div class="pi-name">Press Banca</div><div class="pi-wt"><span class="old-w">25kg</span><span class="pi-arr">→</span><span class="new-w">27.5kg</span></div><div class="pi-note">Semana 3 del plan de 8 semanas</div></div>
+      <div class="pi"><div class="pi-name">Chest Fly</div><div class="pi-wt"><span class="old-w">22.5kg</span><span class="pi-arr">→</span><span class="new-w">25kg</span></div><div class="pi-note">+2.5kg · 3×10</div></div>
+      <div class="pi"><div class="pi-name">Press Hombros</div><div class="pi-wt"><span class="same-w">12kg</span></div><div class="pi-note">+1 rep → 3×9</div></div>
+      <div class="pi"><div class="pi-name">Curl Bíceps</div><div class="pi-wt"><span class="old-w">17.5kg</span><span class="pi-arr">→</span><span class="new-w">19kg</span></div><div class="pi-note">+1.5kg · 3×8</div></div>
+      <div class="pi"><div class="pi-name">Hammer Curl</div><div class="pi-wt"><span class="old-w">7kg</span><span class="pi-arr">→</span><span class="new-w">8kg</span></div><div class="pi-note">+1kg · 3×10</div></div>
+      <div class="pi"><div class="pi-name">Lateral Raise</div><div class="pi-wt"><span class="same-w">6kg</span></div><div class="pi-note">+1 rep → 3×13</div></div>
+    </div>
+  </div>
+  <div class="abs-track">
+    <span class="at-lbl">Hollow hold:</span>
+    <span class="at-pip done">LUN 33s ✓</span><span class="at-pip done">MAR 36s ✓</span><span class="at-pip skip">MIÉ —</span>
+    <span class="at-pip today">JUE 40s</span>
+    <span class="at-pip">VIE 44s</span><span class="at-pip">SÁB 38s</span><span class="at-pip">DOM 24s</span>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag mob">Movilidad · Hombros y Pecho</span><div class="sec-title">Prep Específica Pre-Press</div><div class="sec-meta">CARs + Pull-Aparts + Extensión torácica · 10 min</div></div><div class="sec-r"><div class="sec-time">10'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Shoulder CARs — obligatorio pre-press</div><div class="ex-pills"><span class="pill hl">5 círculos cada brazo · máxima tensión</span><span class="pill">Impingement prevention · Hombro 27.5kg</span></div></div><div class="ex-r"><div class="ex-sets">5/brazo</div><div class="ex-muscle">Hombros</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Pre-press siempre</h4><p>Con 27.5kg en banca esta semana, el calentamiento articular es más crítico que nunca. El cartílago glenohumeral se nutre solo a través del movimiento — los CARs hacen esto antes de añadir carga.</p><a class="vlink" href="https://www.youtube.com/results?search_query=shoulder+CARs+27kg+bench+prep" target="_blank">Ver demo</a></div><div class="dc"><h4>Cómo</h4><ul><li>Máxima tensión en el hombro</li><li>Mayor círculo posible</li><li>Torso inmóvil</li><li>5 hacia adelante + 5 hacia atrás</li></ul></div></div></div>
+      </div>
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Band Pull-Aparts + Extensión torácica</div><div class="ex-pills"><span class="pill hl">3×15 pull-aparts · 10 extensiones torácicas</span><span class="pill">Escápulas · ROM press · Longevidad</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Hombros/T-spine</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Extensión torácica + banca</h4><p>La extensión torácica determina cuánto puedes arquear en la banca — lo que protege los hombros y aumenta la potencia del press. Con 27.5kg, el arco ya empieza a ser relevante para la técnica.</p><a class="vlink" href="https://www.youtube.com/results?search_query=thoracic+extension+bench+press+arch+technique" target="_blank">Ver demo</a></div><div class="dc"><h4>Pull-Aparts</h4><p>Activan trapecio inferior y deltoides posterior. Presionar con escápulas no estabilizadas es el camino más directo al impingement con cargas crecientes. Nunca saltarlos.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag str">Fuerza · Pecho + Hombros + Bíceps</span><div class="sec-title">Press Banca semana 3 — 27.5kg</div><div class="sec-meta">Plan 8 semanas en marcha · 45 min</div></div><div class="sec-r"><div class="sec-time">45'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci info"><div class="sl">📊 Bench Press — Semana 3 de 8</div>S1: 22.5kg · S2: 25kg · <strong>S3: 27.5kg</strong> · S4: 30kg · S5: 32.5kg · S6: 35kg · S7: 37.5kg · S8: 40kg. Estás exactamente en el plan. <strong>A mitad del objetivo.</strong> Mantén las 3 claves: dorsales activos, leg drive y barra al pecho bajo.</div>
+      <div class="ex-list">
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Press Banca Barra <span class="ntag up">27.5kg ↑</span></div><div class="ex-pills"><span class="pill hl up">27.5kg · 4×8</span><span class="pill key">Semana 3/8 del plan</span><span class="pill">Pecho · Tríceps · Delt anterior</span></div></div><div class="ex-r"><div class="ex-sets">4×8</div><div class="ex-muscle">Pecho</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Las 3 claves siempre</h4><ul><li><strong>Dorsales:</strong> "dobla la barra" — escápulas abajo y atrás antes de descolgar</li><li><strong>Leg drive:</strong> empuja pies contra el suelo durante el press</li><li><strong>Toca pecho bajo</strong> — no la clavícula</li><li>Trayectoria: ligera diagonal</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=bench+press+27.5kg+technique+leg+drive" target="_blank">Ver demo</a></div><div class="dc"><h4>Si fallas</h4><p>Si no completas 4×8 con buena técnica → repite 27.5kg la semana que viene. No pases a 30kg hasta completar 4×8 limpias. El plan tiene margen — no hay prisa.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Chest Fly Machine <span class="ntag up">25kg ↑</span></div><div class="ex-pills"><span class="pill hl up">25kg · 3×10</span><span class="pill">+2.5kg · Pectoral interno</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Pecho</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Codos a altura de hombros</li><li>Aprieta pectorales en el centro — 1s hold</li><li>3s excéntrica — no dejes caer</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=pec+deck+25kg+isolation" target="_blank">Ver demo</a></div><div class="dc"><h4>Progresión</h4><p>25kg × 3×12 → 27.5kg × 3×8. El chest fly no necesita doble progresión tan estricta — sube 2.5kg cuando 3×12 sea fácil y controlado.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Press Hombros Sentada <span class="ntag same">12kg · +1 rep</span></div><div class="ex-pills"><span class="pill hl">12kg c/mano · 3×9</span><span class="pill">Consolida 12kg esta semana</span></div></div><div class="ex-r"><div class="ex-sets">3×9</div><div class="ex-muscle">Hombros</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Por qué no sube</h4><p>12kg fue un salto grande (de 10 a 12kg). Consolidamos con +1 rep esta semana. Cuando llegues a 3×10 con 12kg → la semana siguiente 14kg × 3×8.</p><a class="vlink" href="https://www.youtube.com/results?search_query=seated+dumbbell+press+12kg+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Palmas adelante, press arriba y ligeramente hacia dentro</li><li>No encorves los hombros — deprime durante todo el movimiento</li><li>3s de bajada controlada</li></ul></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Elevación Lateral — 4s excéntrica <span class="ntag same">6kg · +1 rep</span></div><div class="ex-pills"><span class="pill hl">6kg · 3×13</span><span class="pill">Técnica perfecta · Cuando 3×15 → 7kg</span></div></div><div class="ex-r"><div class="ex-sets">3×13</div><div class="ex-muscle">Delt lateral</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Paciencia con el lateral raise</h4><p>6kg con 4s excéntrica perfecta > 10kg con swing. El deltoides lateral es pequeño y responde al aislamiento lento, no al peso. <strong>Cuando llegues a 3×15 limpias → 7kg × 3×8.</strong></p><a class="vlink" href="https://www.youtube.com/results?search_query=lateral+raise+slow+eccentric+6kg+perfect" target="_blank">Ver demo</a></div><div class="dc"><h4>Check técnica</h4><ul><li>¿Lideras con los codos (no las manos)?</li><li>¿4 segundos de bajada real?</li><li>¿Sin encogimiento de hombros al subir?</li><li>¿Solo hasta altura de hombros (no más)?</li></ul></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Curl Bíceps <span class="ntag up">19kg ↑</span></div><div class="ex-pills"><span class="pill hl up">19kg · 3×8</span><span class="pill">+1.5kg vs semana pasada</span></div></div><div class="ex-r"><div class="ex-sets">3×8</div><div class="ex-muscle">Bíceps</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Codos fijos a costados</li><li>Supina muñeca al subir</li><li>Extensión completa abajo</li><li>3s excéntrica</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=bicep+curl+19kg+supination+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Con trabajo de espalda del lunes</h4><p>Los bíceps reciben trabajo indirecto del lunes (jalón, remo). 3 series el jueves es suficiente — más no es mejor. El foco en la calidad de cada rep es lo que construye el bíceps.</p></div></div></div>
+        </div>
+        <div class="ex t-str" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Hammer Curl <span class="ntag up">8kg ↑</span></div><div class="ex-pills"><span class="pill hl up">8kg · 3×10</span><span class="pill">+1kg · Bráquialis · Grip</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Bíceps/Antebrazo</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Agarre neutro — pulgares arriba siempre</li><li>Alterna o ambos brazos</li><li>Rango completo · 3s excéntrica</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=hammer+curl+8kg+brachialis" target="_blank">Ver demo</a></div><div class="dc"><h4>Conexión calistenia</h4><p>Bráquialis + brachioradial = agarre más fuerte = más segundos en dead hang = dominadas más fáciles. El hammer curl del jueves mejora directamente tu calistenia del sábado en casa.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag abs">Abdominales · Día 3/5 · 40s</span><div class="sec-title">Core — Sesión intermedia</div><div class="sec-meta">Hollow body 40s · Mayor volumen · 12 min</div></div><div class="sec-r"><div class="sec-time">12'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Dead Bug 3×10 · 5s</div><div class="ex-pills"><span class="pill hl">3×10 · 5s extensión · 3er día de la semana</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Core profundo</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Mitad de semana</h4><p>Core más fatigado que el lunes. Es normal que cueste más — el estímulo acumulado es parte del proceso. La adaptación neurológica ya está ocurriendo si llevas 3 semanas consistentes.</p></div><div class="dc"><h4>Conexión press</h4><p>Core profundo fuerte = hombros más protegidos en el press. El transverso crea presión intraabdominal que estabiliza toda la cadena.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hollow Body Hold — 40s</div><div class="ex-pills"><span class="pill hl up">3×40s · hito de la semana</span></div></div><div class="ex-r"><div class="ex-sets">3×40s</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>40s es significativo</h4><p>En 3 semanas has pasado de 25s a 40s de hollow body. Eso es un 60% de mejora. El objetivo de 60s ya no está tan lejos — aproximadamente 3–4 semanas más.</p></div><div class="dc"><h4>Forma check</h4><p>A 40s, el core empieza a fatigarse. El error más común: el lumbar empieza a despegarse progresivamente durante el hold. Si ocurre → sube piernas más alto para mantener posición.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Plank + Side Plank Hip Dip</div><div class="ex-pills"><span class="pill hl">Front: 2×47s · Hip dip: 2×11/lado</span><span class="pill">+2s plank · +1 dip</span></div></div><div class="ex-r"><div class="ex-sets">6 sets</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión sutil</h4><p>+2s en plank, +1 dip en hip dip vs el martes. Pequeñas progressiones diarias crean grandes cambios a lo largo de semanas.</p></div><div class="dc"><h4>Claves</h4><ul><li>Glúteos + abdomen + cuádriceps a la vez</li><li>Hip dips: controlados y lentos</li><li>Respira con calma durante la posición</li></ul></div></div></div>
+      </div>
+      <div class="ex new-ex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Ab Wheel — Día 3 · rango máximo semana</div><div class="ex-pills"><span class="pill hl new">3×8 reps · máximo rango perfecto de la semana</span><span class="pill">¿Puedes ir 5cm más que el martes?</span></div></div><div class="ex-r"><div class="ex-sets">3×8</div><div class="ex-muscle">Core total</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Semana 3</h4><p>Tercer día de ab wheel esta semana. El patrón ya está bastante automatizado. Hoy intenta tu rango máximo con forma perfecta — este debería ser el mayor rango de la semana.</p><a class="vlink" href="https://www.youtube.com/results?search_query=ab+wheel+rollout+max+range+week+3" target="_blank">Ver demo</a></div><div class="dc"><h4>Objetivo mes 1</h4><p>Semana 4: rollout casi completo desde rodillas. Semana 6: rollout completo desde rodillas. Semana 10–12: rollout desde pies (nivel avanzado). <strong>Paciencia — este es uno de los ejercicios de progresión más lenta pero más efectiva.</strong></p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag run">Run + Stretches</span><div class="sec-title">Run Zona 2 · Post-press · 15' + 8'</div><div class="sec-meta">Glucógeno agotado post-fuerza = mayor oxidación grasa</div></div><div class="sec-r"><div class="sec-time">23'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-run" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Run Zona 2 · Runna · Ritmo conversacional</div><div class="ex-pills"><span class="pill hl">FC 60–70% · conversacional</span><span class="pill">Post-pecho+hombros = glucógeno parcialmente agotado</span></div></div><div class="ex-r"><div class="ex-sets">Runna</div><div class="ex-muscle">Cardio</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Post-run stretches obligatorios</h4><ul><li>Estiramiento pecho en marco puerta: 60s/lado</li><li>Sleeper stretch hombro: 45s/lado</li><li>Cuádriceps de pie: 60s/lado</li><li>Pantorrilla: 45s (recta + doblada)</li><li>Low lunge psoas: 60s/lado</li></ul></div><div class="dc"><h4>Stretch pecho post-press + run</h4><p>El estiramiento de pecho después del press de banca es el más importante para la salud del hombro a largo plazo. Con 27.5kg de carga, el pectoral menor empieza a acortar significativamente — 2 minutos aquí previenen meses de impingement.</p></div></div></div>
+      </div>
+    </div>
+    <div class="cr"><div class="cr-lbl">⚡ Creatina</div><p><strong>Post-run</strong> con comida. +500ml agua. Jueves con run = gran gasto energético. Prioriza proteína + carbohidratos para recuperar antes del viernes pesado de isquios+glúteos.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ VIERNES 4 ABR ═══════════════════════ -->
+<div id="vie" class="panel">
+  <div class="hero">
+    <div><div class="hero-lbl" style="color:var(--vie)">Viernes 4 Abril · Día 4/5</div>
+    <div class="hero-title">Isquios + Glúteos</div>
+    <div class="hero-sub">+ Calistenia + Abs + Flexibilidad · Sin run · Día más completo · 90 min</div></div>
+    <div class="badges"><span class="badge mob">Movilidad</span><span class="badge str">Fuerza</span><span class="badge cal">Calistenia</span><span class="badge abs">Abs</span><span class="badge flex">Flexibilidad</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="st-v">~90'</div><div class="st-l">Tiempo</div></div>
+    <div class="st"><div class="st-v">5</div><div class="st-l">Ejercicios</div></div>
+    <div class="st"><div class="st-v">+2.5kg</div><div class="st-l">Deadlift</div></div>
+    <div class="st"><div class="st-v">Sin run</div><div class="st-l">Piernas frescas</div></div>
+    <div class="st"><div class="st-v">Abs×4</div><div class="st-l">Día 4/5</div></div>
+  </div>
+  <div class="order">
+    <div class="o-s">1·Movilidad 12'</div><div class="o-a">→</div>
+    <div class="o-s">2·Isquios+Glúteos 40'</div><div class="o-a">→</div>
+    <div class="o-s">3·Abs 12'</div><div class="o-a">→</div>
+    <div class="o-s">4·Calistenia 10'</div><div class="o-a">→</div>
+    <div class="o-s">5·Flexibilidad 16'</div>
+  </div>
+  <div class="prog">
+    <div class="prog-title">📈 Pesos semana 3 — Viernes</div>
+    <div class="prog-grid">
+      <div class="pi"><div class="pi-name">Deadlift Convencional</div><div class="pi-wt"><span class="new-w">+2.5kg vs S2</span></div><div class="pi-note">4×5 · 3min descanso</div></div>
+      <div class="pi"><div class="pi-name">Hip Thrust</div><div class="pi-wt"><span class="old-w">55kg</span><span class="pi-arr">→</span><span class="new-w">60kg</span></div><div class="pi-note">+5kg · 3×10</div></div>
+      <div class="pi"><div class="pi-name">RDL Una Pierna</div><div class="pi-wt"><span class="new-w">+2.5kg</span></div><div class="pi-note">3×9/pierna</div></div>
+      <div class="pi"><div class="pi-name">Curl Isquios</div><div class="pi-wt"><span class="old-w">32.5kg</span><span class="pi-arr">→</span><span class="new-w">35kg</span></div><div class="pi-note">+2.5kg · 3×10</div></div>
+      <div class="pi"><div class="pi-name">Nordic Curl</div><div class="pi-wt"><span class="same-w">3×5 neg.</span></div><div class="pi-note">mismo · 5–6s descenso</div></div>
+    </div>
+  </div>
+  <div class="abs-track">
+    <span class="at-lbl">Hollow hold:</span>
+    <span class="at-pip done">LUN 33s ✓</span><span class="at-pip done">MAR 36s ✓</span><span class="at-pip skip">MIÉ —</span><span class="at-pip done">JUE 40s ✓</span>
+    <span class="at-pip today">VIE 44s</span>
+    <span class="at-pip">SÁB 38s</span><span class="at-pip">DOM 24s</span>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag mob">Movilidad · Prep Deadlift</span><div class="sec-title">Cadera + Bisagra + Activación Glúteos · 12'</div><div class="sec-meta">Sin esto el deadlift lesiona la lumbar a largo plazo</div></div><div class="sec-r"><div class="sec-time">12'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">90/90 Hip Switches + Hip Hinge BW</div><div class="ex-pills"><span class="pill hl">10 switches · 10 hip hinges · 3s en posiciones difíciles</span><span class="pill">Prep específica deadlift</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Cadera/Bisagra</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Hip hinge BW</h4><ul><li>De pie, manos en caderas</li><li>Empuja caderas ATRÁS — no hacia abajo</li><li>Espalda plana — siente el estiramiento de isquios</li><li>10 reps progresivamente más profundas</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=hip+hinge+deadlift+prep+mobility" target="_blank">Ver demo</a></div><div class="dc"><h4>4 días de entrenamiento encima</h4><p>Viernes es el día más rígido de la semana. Tómate 30s extra en cada posición difícil. La rotación interna de cadera para el deadlift es crítica — sin ella la lumbar compensa.</p></div></div></div>
+      </div>
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Glute Bridge BW + Clamshells + World's Greatest</div><div class="ex-pills"><span class="pill hl">2×12 bridge · 15 clamshells · 5 WGS/lado</span><span class="pill">Activación completa antes de 60kg hip thrust</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Glúteos/Full body</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>60kg hip thrust</h4><p>Con el hip thrust en 60kg, la activación previa es más importante que nunca. Los clamshells activan el glúteo medio que el hip thrust principal no cubre — y es crítico para la estabilidad de rodilla bajo esta carga.</p><a class="vlink" href="https://www.youtube.com/results?search_query=glute+activation+60kg+hip+thrust+prep" target="_blank">Ver demo</a></div><div class="dc"><h4>World's Greatest aquí</h4><p>El WGS es el calentamiento más completo que existe — también vale para este día. La movilidad de cadera y columna se beneficia independientemente de qué músculos vas a trabajar.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag str">Fuerza · Cadena Posterior</span><div class="sec-title">Isquios + Glúteos — Pesos Progresados</div><div class="sec-meta">Deadlift primero siempre · Hip Thrust 60kg · 40 min</div></div><div class="sec-r"><div class="sec-time">40'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Deadlift Convencional <span class="ntag up">+2.5kg ↑</span></div><div class="ex-pills"><span class="pill hl up">4×5 reps · +2.5kg · 3 min descanso entre series</span><span class="pill">Cadena posterior completa · Primero siempre</span></div></div><div class="ex-r"><div class="ex-sets">4×5</div><div class="ex-muscle">Compuesto rey</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves siempre</h4><ul><li>Barra sobre pie medio (2–3cm de espinillas)</li><li>Stance caderas, pies ligeramente afuera</li><li>Bisagra para agarrar — no sentadilla</li><li>Inspiración profunda → bracing → tira</li><li>Barra toca piernas durante todo el tirón</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=conventional+deadlift+progressive+overload+week+3" target="_blank">Ver demo</a></div><div class="dc"><h4>4×5 vs 3×8</h4><p>Menor reps, mayor carga = mayor fuerza en el deadlift. Es una habilidad que requiere calidad sobre volumen. <strong>3 minutos de descanso completo entre series</strong> — no escatimes en esto.</p></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hip Thrust <span class="ntag up">60kg ↑</span></div><div class="ex-pills"><span class="pill hl up">60kg · 3×10 · 1s hold pico</span><span class="pill">Primer hito redondo en el hip thrust</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Glúteos</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>60kg — hito importante</h4><p>60kg en hip thrust es un hito real. Muchas personas no llegan aquí. Tus glúteos están progresando muy bien. La almohadilla de protección es crítica a este peso — sin ella el hip crease sufrirá.</p><a class="vlink" href="https://www.youtube.com/results?search_query=barbell+hip+thrust+60kg+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Claves</h4><ul><li>Espalda alta en banco, almohadilla siempre</li><li>Pies planos anchura caderas</li><li>Sube — glúteos fuerte — <strong>1s hold</strong></li><li>No hiperextiendas lumbar</li></ul></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">RDL Una Pierna <span class="ntag up">+2.5kg c/mano ↑</span></div><div class="ex-pills"><span class="pill hl up">3×9/pierna · +2.5kg más que S2</span><span class="pill">Corrección asimetría · Isquios</span></div></div><div class="ex-r"><div class="ex-sets">3×9/lado</div><div class="ex-muscle">Unilateral</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Una pierna, ligera curva en rodilla de apoyo</li><li>Bisagra hacia adelante con pierna trasera como contrapeso</li><li>Caderas CUADRADAS siempre</li><li>3s excéntrica</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=single+leg+RDL+progression+form" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3</h4><p>¿Notas diferencia entre pierna izquierda y derecha? Si una es notablemente más débil → 1–2 reps extra de ese lado cada set. Las asimetrías se corrigen con 4–6 semanas de trabajo unilateral consistente.</p></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Curl Isquios Tumbada <span class="ntag up">35kg ↑</span></div><div class="ex-pills"><span class="pill hl up">35kg · 3×10 · 3s excéntrica</span><span class="pill">La excéntrica lenta es no negociable</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Isquios</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Claves</h4><ul><li>Caderas pegadas al pad</li><li>Curl hasta 90° o más — rango completo</li><li><strong>3s excéntrica</strong> — donde está el estímulo real</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=lying+leg+curl+35kg+slow+eccentric" target="_blank">Ver demo</a></div><div class="dc"><h4>Running + isquios fuertes</h4><p>3 semanas de Nordic curls + curl isquios progresivo = isquios notablemente más resistentes para correr. Si antes sentías tirantez post-run, debería estar reduciéndose.</p></div></div></div>
+      </div>
+      <div class="ex t-str" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Nordic Curl — 3×5 negativas</div><div class="ex-pills"><span class="pill hl">3×5 · bajada 5–6s · mismo volumen</span><span class="pill">Prevención lesiones running obligatorio</span></div></div><div class="ex-r"><div class="ex-sets">3×5</div><div class="ex-muscle">Isquios</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión futura</h4><p>S4: 4×5 negativas. S5: ¿puedes subir sin manos? Si sí → primera Nordic completa. Si no → sigue con negativas 5–6s.</p><a class="vlink" href="https://www.youtube.com/results?search_query=nordic+curl+progression+full+rep" target="_blank">Ver demo</a></div><div class="dc"><h4>Antes del run del sábado</h4><p>Hacer Nordic el viernes antes del run del sábado es el orden correcto — das 24h de recuperación. Los isquios estarán más fuertes para el running del sábado que si hicieras Nordic y run el mismo día.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag abs">Abdominales · Día 4/5 · 44s</span><div class="sec-title">Core — Mayor volumen semanal</div><div class="sec-meta">Hollow 44s · Ab wheel rango máximo · 12 min</div></div><div class="sec-r"><div class="sec-time">12'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Dead Bug 3×10 · 5s</div><div class="ex-pills"><span class="pill hl">3×10 · core fatigado de la semana — normal</span></div></div><div class="ex-r"><div class="ex-sets">3×10</div><div class="ex-muscle">Core profundo</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Conexión deadlift</h4><p>El bracing de core que has entrenado con dead bug toda la semana es exactamente el mecanismo que protege la columna en el deadlift. Cada sesión de dead bug hace tu deadlift más seguro.</p></div><div class="dc"><h4>Fatiga acumulada</h4><p>Cuarto día de dead bug esta semana. Más difícil que el lunes — es correcto. El estímulo acumulado de la semana produce la adaptación durante el descanso del fin de semana.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hollow Body Hold — 44s</div><div class="ex-pills"><span class="pill hl up">3×44s · mayor hold activo de la semana</span></div></div><div class="ex-r"><div class="ex-sets">3×44s</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>44s después de 4 días</h4><p>El core estará más fatigado que el lunes (33s). Que puedas llegar a 44s con fatiga acumulada demuestra que la adaptación está ocurriendo. Si solo llegas a 40s → perfecto, eso es un éxito igualmente.</p></div><div class="dc"><h4>Próxima semana</h4><p>Semana 4: LUN 36s → MAR 39s → JUE 43s → VIE 47s. El bloque sube ~3s/día vs esta semana.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Plank + Side Plank Hip Dip</div><div class="ex-pills"><span class="pill hl">Front: 2×50s · Hip dip: 2×12/lado</span><span class="pill">Mayor duración de la semana</span></div></div><div class="ex-r"><div class="ex-sets">6 sets</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>50s plank</h4><p>Cuando llegues a 60s de plank → pasas a RKC plank (máxima tensión de todo el cuerpo simultáneamente). Es el siguiente nivel de progresión.</p></div><div class="dc"><h4>12 hip dips</h4><p>+2 vs el martes. Progresión semanal: +2 dips/día hasta llegar a 15. Entonces añades peso en la cadera (mancuerna pequeña).</p></div></div></div>
+      </div>
+      <div class="ex new-ex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Ab Wheel — Rango máximo de la semana</div><div class="ex-pills"><span class="pill hl new">3×8 · tu mayor rango de la semana · forma perfecta</span></div></div><div class="ex-r"><div class="ex-sets">3×8</div><div class="ex-muscle">Core total</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Viernes = rango máximo</h4><p>El viernes es el día donde explotas el mayor rango de la semana. Si lunes fue 45cm y martes 47cm y jueves 50cm → hoy intenta 52–55cm. Solo si el lumbar está completamente plano en todo el rango.</p><a class="vlink" href="https://www.youtube.com/results?search_query=ab+wheel+rollout+maximum+range+week+3" target="_blank">Ver demo</a></div><div class="dc"><h4>Objetivo semana 4</h4><p>Cuando el rango máximo del viernes llegue a ~65–70cm → estás a 2–3 semanas del rollout completo desde rodillas. Un hito enorme en calistenia.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag cal">Calistenia · Post-piernas</span><div class="sec-title">Solo tren superior · Piernas fatigadas · 10'</div><div class="sec-meta">Dead hang descompresión + scapulares cierre semanal</div></div><div class="sec-r"><div class="sec-time">10'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-cal" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Dead Hang — descompresión post-deadlift</div><div class="ex-pills"><span class="pill hl">2×máximo hold · apunta segundos</span><span class="pill">Descompresión columna obligatoria post-deadlift</span></div></div><div class="ex-r"><div class="ex-sets">2×max</div><div class="ex-muscle">Agarre/Columna</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Post-deadlift</h4><p>La columna acaba de soportar carga axial durante los deadlifts. El dead hang la descomprime activamente — crea espacio entre vértebras. Terapéutico y funcional. Aguantarás menos que el lunes (fatiga) — normal.</p><a class="vlink" href="https://www.youtube.com/results?search_query=dead+hang+spinal+decompression+post+deadlift" target="_blank">Ver demo</a></div><div class="dc"><h4>Mañana sábado</h4><p>Compara el hold del viernes con el del sábado en casa (más descansada). La diferencia entre los dos te da tu "reserva de grip" actual.</p></div></div></div>
+      </div>
+      <div class="ex t-cal" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Scapular Pull-Ups — 2×8 · 3s hold</div><div class="ex-pills"><span class="pill hl">2×8 · hold 3s · cierre semanal de gym</span></div></div><div class="ex-r"><div class="ex-sets">2×8</div><div class="ex-muscle">Escápulas</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Fin de gym</h4><p>2 series de mantenimiento antes del fin de semana. No buscas máximo rendimiento — mantienes el patrón motor antes de 2 días sin barra de gym.</p></div><div class="dc"><h4>Indicador S3</h4><p>3×10 con 3s hold limpios → próxima semana empiezas negativas sin banda como ejercicio principal (semana 4). Un hito enorme.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag flex">Flexibilidad · Post-sesión</span><div class="sec-title">Stretches Completos — Día de Máxima Temperatura</div><div class="sec-meta">Músculos en temperatura máxima = mayor ganancia de ROM · 16 min</div></div><div class="sec-r"><div class="sec-time">16'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-flex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Pigeon Pose — post-deadlift obligatorio</div><div class="ex-pills"><span class="pill hl">2 min cada lado</span><span class="pill">Piriforme fatigado post-deadlift · Prevención ciática</span></div></div><div class="ex-r"><div class="ex-sets">2×2min</div><div class="ex-muscle">Caderas/Glúteos</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Post-deadlift e hip thrust</h4><p>Piriforme y glúteo medio extremadamente tensos. Sin este estiramiento se acortan y comprimen el nervio ciático. Con 60kg de hip thrust esta semana, el piriforme está bajo más carga que nunca.</p><a class="vlink" href="https://www.youtube.com/results?search_query=pigeon+pose+post+deadlift+hip+thrust" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3</h4><p>¿Más profunda que hace 3 semanas? El progreso de flexibilidad en pigeon pose es uno de los más visibles — las primeras 6 semanas son las de mayor ganancia. Aprovéchalo.</p></div></div></div>
+      </div>
+      <div class="ex t-flex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Low Lunge + Seated Forward Fold</div><div class="ex-pills"><span class="pill hl">90s lunge/lado · 2×60s forward fold</span><span class="pill">Psoas + isquios · Recuperación running</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Psoas/Isquios</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Pre-run sábado</h4><p>Estirar psoas el viernes antes del run del sábado reduce la tensión en el hip flexor durante el running — mejor zancada y menor riesgo de lesión de ingle.</p><a class="vlink" href="https://www.youtube.com/results?search_query=low+lunge+forward+fold+pre+run+flexibility" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3 forward fold</h4><p>¿Llegas más cerca de los pies que hace 3 semanas? El progreso del forward fold refleja directamente la mejora de flexibilidad de isquios — que a su vez mejora el deadlift.</p></div></div></div>
+      </div>
+      <div class="ex t-flex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Supine Figure-4 + Pantorrilla</div><div class="ex-pills"><span class="pill hl">90s figura 4/lado · 60s pantorrilla recta+doblada</span><span class="pill">Glúteos · Salud tendón Aquiles pre-run sábado</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Glúteos/Gemelos</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Pantorrilla pre-run</h4><p>Estirar la pantorrilla (gemelo + sóleo) el viernes antes del run del sábado es protección de Aquiles. Con 3 días de running por semana, la pantorrilla acumula tensión significativa que necesita liberarse.</p><a class="vlink" href="https://www.youtube.com/results?search_query=calf+stretch+achilles+prevention+before+run" target="_blank">Ver demo</a></div><div class="dc"><h4>Figure-4</h4><p>Alternativa más fácil y relajada que pigeon pose. Mismos músculos objetivo (piriforme, rotadores externos cadera). Perfecta para el final de sesión cuando el cuerpo está fatigado.</p></div></div></div>
+      </div>
+    </div>
+    <div class="cr"><div class="cr-lbl">⚡ Creatina</div><p><strong>Post-sesión</strong> con comida. Sin run hoy. Viernes completo (fuerza + abs + calistenia + flex) = sesión más larga de la semana. Come bien esta noche — tu cuerpo prepara el run del mañana.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ SÁBADO 5 ABR ═══════════════════════ -->
+<div id="sab" class="panel">
+  <div class="hero">
+    <div><div class="hero-lbl" style="color:var(--sab)">Sábado 5 Abril · En Casa · Sin Gym</div>
+    <div class="hero-title">Calistenia + Yoga + Run</div>
+    <div class="hero-sub">Casa o parque · Run Runna · Sin pesas · Abs suave · 55–65 min</div></div>
+    <div class="badges"><span class="badge cal">Calistenia</span><span class="badge flex">Yoga</span><span class="badge abs">Abs</span><span class="badge run">Run</span><span class="badge home">En casa</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="st-v">~60'</div><div class="st-l">Tiempo</div></div>
+    <div class="st"><div class="st-v">Casa</div><div class="st-l">Sin gym</div></div>
+    <div class="st"><div class="st-v">Media</div><div class="st-l">Intensidad</div></div>
+    <div class="st"><div class="st-v">Run</div><div class="st-l">Runna</div></div>
+    <div class="st"><div class="st-v">Abs×5</div><div class="st-l">Día 5/5</div></div>
+  </div>
+  <div class="order">
+    <div class="o-s">1·Movilidad 12'</div><div class="o-a">→</div>
+    <div class="o-s">2·Calistenia 20'</div><div class="o-a">→</div>
+    <div class="o-s">3·Abs 10'</div><div class="o-a">→</div>
+    <div class="o-s">4·Run Runna</div><div class="o-a">→</div>
+    <div class="o-s">5·Yoga+Stretches 15'</div>
+  </div>
+
+  <div class="abs-track">
+    <span class="at-lbl">Hollow hold:</span>
+    <span class="at-pip done">LUN 33s ✓</span><span class="at-pip done">MAR 36s ✓</span><span class="at-pip skip">MIÉ —</span><span class="at-pip done">JUE 40s ✓</span><span class="at-pip done">VIE 44s ✓</span>
+    <span class="at-pip today">SÁB 38s·casa</span>
+    <span class="at-pip">DOM 24s</span>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag mob">Movilidad · Casa</span><div class="sec-title">Las 5 Articulaciones Críticas + Pre-Run · 12'</div><div class="sec-meta">Sin equipamiento · Longevidad · Pre-run activación</div></div><div class="sec-r"><div class="sec-time">12'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci home-n"><div class="sl">🏠 Todo en casa esta semana</div><strong>Para la calistenia necesitas solo una barra de dominadas</strong> (barra de puerta, parque, rama). Para lo demás: solo el suelo y tu cuerpo. El sábado en casa es recuperación activa de calidad — no es una sesión menor.</div>
+      <div class="ex-list">
+        <div class="ex t-mob" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">World's Greatest Stretch — versión lenta</div><div class="ex-pills"><span class="pill hl">5 reps/lado · 3–5s en posiciones extremas</span><span class="pill">Más intencional que los días de gym</span></div></div><div class="ex-r"><div class="ex-sets">5/lado</div><div class="ex-muscle">Full body</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Sábado</h4><p>Llevas 4 días de entrenamiento intenso. La rigidez del sábado es la mayor de la semana. Tómate tu tiempo — 3–5s en cada posición extrema. El mismo ejercicio más lento produce mayor ganancia de movilidad.</p><a class="vlink" href="https://www.youtube.com/results?search_query=world+greatest+stretch+slow+saturday+recovery" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3</h4><p>¿Notas más rango que el primer sábado? El progreso de movilidad es más lento que el de fuerza, pero después de 3 semanas debería ser visible.</p></div></div></div>
+        </div>
+        <div class="ex t-mob" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">90/90 + Shoulder CARs + Ankle Circles</div><div class="ex-pills"><span class="pill hl">10 switches con fold · 5 CARs/brazo · 10 círculos tobillos</span><span class="pill">Articulaciones críticas longevidad</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Articulaciones</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Pre-run también</h4><p>Los ankle circles son especialmente importantes antes del run del sábado. La dorsiflexión de tobillo limita la zancada y compensaciones en rodilla durante la carrera.</p></div><div class="dc"><h4>CARs sábado</h4><p>Los hombros están fatigados del jueves. Los CARs los nutren y mantienen la movilidad activa incluso en días de fatiga acumulada.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag cal">Calistenia · Casa · Semana 3</span><div class="sec-title">Skill Work + Dead Hang Medición Semanal</div><div class="sec-meta">60kg banda si tienes · Negativas desde silla si no · 20 min</div></div><div class="sec-r"><div class="sec-time">20'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci cal-n"><div class="sl">📊 Métricas de la semana</div><strong>Hoy apuntas dos métricas clave:</strong> (1) Dead hang máximo en segundos — compara con el lunes. (2) ¿Cuántas dominadas asistidas a 60kg puedes hacer? Si hoy haces 3×4–5 con 60kg → la progresión está funcionando perfectamente.</div>
+      <div class="ex-list">
+        <div class="ex t-cal" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Dead Hang — métrica semanal final</div><div class="ex-pills"><span class="pill hl key">2×máximo · APUNTA segundos · compara con lunes</span><span class="pill">Indicador progreso calistenia</span></div></div><div class="ex-r"><div class="ex-sets">2×max</div><div class="ex-muscle">Agarre</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Dos métricas esta semana</h4><p><strong>Lunes en fresco:</strong> objetivo 35s<br><strong>Sábado semi-fatigado:</strong> anota los segundos reales<br><br>La diferencia entre ambos = tu "reserva de grip". Cuando la diferencia se reduce semana a semana → tu grip endurance está mejorando.</p></div><div class="dc"><h4>Alternativas si no tienes barra en casa</h4><ul><li>Barra de puerta: la mejor opción (15–25€)</li><li>Parque cercano: barras de calistenia</li><li>Sustituye por: farmer carry (bolsas pesadas) o toalla enrollada en rama</li></ul></div></div></div>
+        </div>
+        <div class="ex t-cal" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Scapular Pull-Ups + Dominada 60kg / Negativas</div><div class="ex-pills"><span class="pill hl key">3×8 scapulares 3s hold · 3×4–5 dominadas o negativas</span><span class="pill key">60kg banda si disponible</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Dorsales</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Con banda 60kg</h4><ul><li>Scapular pull-ups: 3×8 hold 3s</li><li>Dominada asistida 60kg: 3×4–5, exc 5s</li></ul><a class="vlink" href="https://www.youtube.com/results?search_query=pull+up+progression+home+60kg+band" target="_blank">Ver demo</a></div><div class="dc"><h4>Sin banda</h4><ul><li>Scapular pull-ups: 3×8</li><li>Negativas desde silla: sube en silla, baja 5–6s, × 4–5 reps</li><li>Ring rows / filas en mesa: 3×8–10 (tumbada bajo mesa firme, tira del borde)</li></ul></div></div></div>
+        </div>
+        <div class="ex t-cal" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Push-Ups Tempo (3-1-3) + Iso Hold</div><div class="ex-pills"><span class="pill hl">3×8 tempo · 3×20s iso hold posición baja</span><span class="pill">Pecho · Core · Tensión corporal</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Empuje</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión sábado</h4><p>Iso hold: 20s esta semana (vs 15s semana pasada). El iso hold post-push-ups con pecho fatigado es brutal. Construye la tensión corporal para progresiones de planche futuras.</p><a class="vlink" href="https://www.youtube.com/results?search_query=push+up+tempo+isometric+hold+20+seconds" target="_blank">Ver demo</a></div><div class="dc"><h4>Sin equipamiento</h4><p>Estos dos ejercicios solo necesitan el suelo. La calidad de la tensión corporal durante el iso hold es más importante que el tiempo exacto — mejor 15s completamente rígida que 25s flácida.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag abs">Abdominales · Día 5/5 · Casa</span><div class="sec-title">Core Reducido — Semi-Recuperación</div><div class="sec-meta">Sin ab wheel (no lo llevas a casa) · 10 min</div></div><div class="sec-r"><div class="sec-time">10'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Dead Bug — 2×8 suave</div><div class="ex-pills"><span class="pill hl">2×8 · sin fatiga · mantenimiento</span></div></div><div class="ex-r"><div class="ex-sets">2×8</div><div class="ex-muscle">Core profundo</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Sábado en casa</h4><p>Mitad de volumen. El objetivo es mantener la conexión neuromuscular con los estabilizadores profundos. Mantenimiento, no entrenamiento — el descanso del domingo consolida la semana.</p></div><div class="dc"><h4>Sin ab wheel</h4><p>El ab wheel se queda en el gym. No pasa nada — el dead bug y el hollow body cubren la base de core sin equipamiento.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hollow Body Hold — 38s casa</div><div class="ex-pills"><span class="pill hl">3×38s · ligeramente menos que el viernes (44s)</span></div></div><div class="ex-r"><div class="ex-sets">3×38s</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>38s en casa</h4><p>38s vs 44s del viernes. Intencionalmente menor — el sábado es semi-recuperación. El descenso de carga permite que el cuerpo absorba la semana antes del reset dominical.</p></div><div class="dc"><h4>Semana 4</h4><p>El lunes que viene empiezas en 36–37s. El bloque completo sube ~3s vs esta semana. En 3 semanas más: 55s → L-sit progressions.</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Side Plank Hip Dip — cierre semanal</div><div class="ex-pills"><span class="pill hl">2×12/lado · mismo que viernes</span><span class="pill">Estímulo final de oblicuos de la semana</span></div></div><div class="ex-r"><div class="ex-sets">2×12/lado</div><div class="ex-muscle">Oblicuos</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Último estímulo de la semana</h4><p>El estímulo acumulado de 4 días de side plank + hip dips es lo que produce la adaptación durante el descanso del domingo. Este set del sábado es el último input antes del período de recuperación.</p></div><div class="dc"><h4>Solo en el suelo</h4><p>No necesitas nada más que el suelo. Uno de los mejores ejercicios de oblicuos sin equipamiento. Completamente viable en casa.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag run">Run · Runna · Zona 2</span><div class="sec-title">Run Sábado — Tercer Run de la Semana</div><div class="sec-meta">Post-calistenia · Glucógeno parcialmente agotado · Zona 2 siempre</div></div><div class="sec-r"><div class="sec-time">15'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-run" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Run Zona 2 · Runna · Tercer run semanal</div><div class="ex-pills"><span class="pill hl">Ritmo conversacional siempre</span><span class="pill">3 runs/semana = adaptación cardiovascular óptima</span></div></div><div class="ex-r"><div class="ex-sets">Runna</div><div class="ex-muscle">Cardio</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Semana 3 de running</h4><p>3 semanas de zona 2 consistente = adaptaciones mitocondriales ya comenzando. ¿Notas que el mismo ritmo se siente más fácil? Eso es la densidad mitocondrial aumentando en las fibras musculares.</p></div><div class="dc"><h4>Post-run stretches</h4><ul><li>Low lunge psoas: 90s/lado</li><li>Pantorrilla + sóleo: 60s</li><li>Cuádriceps de pie: 60s</li></ul></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag flex">Yoga · Casa · Post-Run</span><div class="sec-title">Yoga Yin — Mejor Sesión de Flexibilidad de la Semana</div><div class="sec-meta">Músculos máximamente calientes · Holds largos · 15 min</div></div><div class="sec-r"><div class="sec-time">15'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body">
+      <div class="sci good"><div class="sl">✅ Mejor momento para flexibilidad</div><strong>Post-run sábado = momento óptimo para flexibilidad profunda.</strong> 5 días de entrenamiento, músculos en temperatura máxima de toda la semana, y 2 días de descanso por delante para consolidar la adaptación.</div>
+      <div class="ex-list">
+        <div class="ex t-flex" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Low Lunge Yin — 2 min · Hold máximo</div><div class="ex-pills"><span class="pill hl">2 min cada lado · completamente pasivo</span><span class="pill">Mayor hold de la semana · Remodelación psoas</span></div></div><div class="ex-r"><div class="ex-sets">2min/lado</div><div class="ex-muscle">Psoas</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Yin — completamente pasivo</h4><p>Deja que la gravedad trabaje. Cero esfuerzo muscular activo. El Yin Yoga llega más profundo al tejido conectivo (fascia, tendones) que el yoga activo. Más beneficio con menos esfuerzo.</p><a class="vlink" href="https://www.youtube.com/results?search_query=low+lunge+yin+yoga+2+min+passive" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3</h4><p>¿Más profundo que el primer sábado? El psoas con 3 semanas de estiramiento consistente debería estar respondiendo. El progreso en el lunge se nota en la zancada del running — mayor apertura de cadera.</p></div></div></div>
+        </div>
+        <div class="ex t-flex" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Pigeon Pose Yin — 2.5 min cada lado</div><div class="ex-pills"><span class="pill hl">2.5 min cada lado · profundidad máxima</span><span class="pill">+30s vs semana pasada</span></div></div><div class="ex-r"><div class="ex-sets">2.5min/lado</div><div class="ex-muscle">Caderas/Glúteos</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Progresión holds</h4><p>S1: 2min · S2: 2min · S3: 2.5min · S4: 2.5min · S5–6: 3min. El sábado de Yin es el día de mayor hold de la semana. Con 2.5 min, el tejido conectivo de la cápsula articular de cadera se remodela activamente.</p><a class="vlink" href="https://www.youtube.com/results?search_query=pigeon+pose+yin+yoga+2.5+minutes" target="_blank">Ver demo</a></div><div class="dc"><h4>Objetivo 8 semanas</h4><p>Pigeon pose plana (frente en el suelo) = nivel intermedio flexibilidad cadera. Actualmente en semi-pigeon → forehead en bloque (S4–5) → forehead en suelo (S7–8).</p></div></div></div>
+        </div>
+        <div class="ex t-flex" onclick="tE(this)">
+          <div class="ex-row"><div><div class="ex-name">Seated Forward Fold + Supine Figure-4</div><div class="ex-pills"><span class="pill hl">90s forward fold · 90s figura-4/lado</span><span class="pill">Isquios + glúteos · Post-run completo</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Isquios/Glúteos</div><div class="ex-chev">▾</div></div></div>
+          <div class="ex-det"><div class="dg"><div class="dc"><h4>Forward fold post-run</h4><p>Los isquios se contraen miles de veces por km. Post-run sábado, el forward fold libera esa tensión antes de 2 días de descanso. Con consistencia, te acercas al toe touch semana a semana.</p><a class="vlink" href="https://www.youtube.com/results?search_query=forward+fold+figure+4+post+run+recovery" target="_blank">Ver demo</a></div><div class="dc"><h4>Todo en el suelo</h4><p>Ninguno de estos ejercicios necesita equipamiento. Suelo, esterilla o hierba del parque es suficiente. El sábado en casa o parque puede ser igual de efectivo que en el gym para la flexibilidad.</p></div></div></div>
+        </div>
+      </div>
+      <div class="cr"><div class="cr-lbl">⚡ Creatina</div><p><strong>Con el desayuno o comida</strong> hoy. Come bien — tu cuerpo repara 5 días de entrenamiento intenso esta noche y mañana. La síntesis proteica muscular continúa 48h post-entrenamiento.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ DOMINGO 6 ABR ═══════════════════════ -->
+<div id="dom" class="panel">
+  <div class="hero">
+    <div><div class="hero-lbl" style="color:var(--dom)">Domingo 6 Abril · Recuperación Total</div>
+    <div class="hero-title">Yoga Ligero + Movilidad</div>
+    <div class="hero-sub">Sin intensidad · Yin Yoga · Reset completo para semana 4 · 35–40 min</div></div>
+    <div class="badges"><span class="badge mob">Movilidad</span><span class="badge flex">Yoga Yin</span><span class="badge abs">Abs suave</span></div>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="st-v">~38'</div><div class="st-l">Tiempo</div></div>
+    <div class="st"><div class="st-v">Muy baja</div><div class="st-l">Intensidad</div></div>
+    <div class="st"><div class="st-v">Yin</div><div class="st-l">Yoga pasivo</div></div>
+    <div class="st"><div class="st-v">Reset</div><div class="st-l">Para S4</div></div>
+    <div class="st"><div class="st-v">Abs×6</div><div class="st-l">Cierre semana</div></div>
+  </div>
+
+  <div class="abs-track">
+    <span class="at-lbl">Hollow hold:</span>
+    <span class="at-pip done">LUN 33s ✓</span><span class="at-pip done">MAR 36s ✓</span><span class="at-pip skip">MIÉ —</span><span class="at-pip done">JUE 40s ✓</span><span class="at-pip done">VIE 44s ✓</span><span class="at-pip done">SÁB 38s ✓</span>
+    <span class="at-pip today">DOM 24s · reset</span>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag mob">Movilidad · Recuperación</span><div class="sec-title">Las 5 Articulaciones · Versión Más Lenta</div><div class="sec-meta">Sin intensidad · Mejor ROM del domingo · 15 min</div></div><div class="sec-r"><div class="sec-time">15'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">World's Greatest Stretch — versión más lenta de la semana</div><div class="ex-pills"><span class="pill hl">5 reps/lado · 5s en cada posición extrema</span></div></div><div class="ex-r"><div class="ex-sets">5/lado</div><div class="ex-muscle">Full body</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Domingo</h4><p>Más lento e intencional que cualquier otro día de la semana. 5s en cada posición extrema. La movilidad activa en días de descanso aumenta el flujo sanguíneo a tejidos fatigados y acelera la recuperación.</p><a class="vlink" href="https://www.youtube.com/results?search_query=world+greatest+stretch+sunday+recovery+5+seconds" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3 → Semana 4</h4><p>Cada domingo de movilidad reduce la rigidez del lunes siguiente. Después de 3 semanas, el lunes debería sentirse menos rígido que el primer lunes. Eso es acumulación de adaptación de movilidad.</p></div></div></div>
+      </div>
+      <div class="ex t-mob" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">90/90 deep holds + Shoulder CARs + Ankle</div><div class="ex-pills"><span class="pill hl">45s en posiciones difíciles · 5 CARs · 10 ankle circles</span></div></div><div class="ex-r"><div class="ex-sets">Combo</div><div class="ex-muscle">Articulaciones</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Holds largos domingo</h4><p>En 90/90: 45s de fold adelante en cada posición (vs 3–5s los días de entrenamiento). El domingo es el día de holds más largos — sin restricciones de tiempo de calentamiento.</p></div><div class="dc"><h4>Mejor ROM del domingo</h4><p>El sistema nervioso descansado + músculo no bajo tensión de entrenamiento = mayor rango articular disponible. Paradójicamente, la flexibilidad de cadera suele ser mejor el domingo que cualquier día de gym.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag flex">Yoga Yin · Holds Máximos</span><div class="sec-title">Las 4 Posturas Clave — Remodelación Tisular</div><div class="sec-meta">60–180s por postura · Tejido conectivo · 18 min</div></div><div class="sec-r"><div class="sec-time">18'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-flex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Low Lunge Yin — 2–3 min cada lado</div><div class="ex-pills"><span class="pill hl">2–3 min · completamente pasivo · máximo hold semana</span></div></div><div class="ex-r"><div class="ex-sets">2–3min</div><div class="ex-muscle">Psoas</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Yin puro</h4><p>Cero esfuerzo activo. Solo gravedad. 2–3 minutos es donde ocurre la remodelación de la fascia del psoas. El domingo con sistema nervioso descansado es el momento más efectivo de la semana para este trabajo.</p><a class="vlink" href="https://www.youtube.com/results?search_query=low+lunge+yin+yoga+3+minutes+psoas" target="_blank">Ver demo</a></div><div class="dc"><h4>Ciencia</h4><p>La remodelación del tejido conectivo requiere holds de 90s–3min a baja carga. En yoga activo nunca llegas a este umbral. El Yin es la única forma de cambiar permanentemente la elasticidad de la fascia profunda.</p></div></div></div>
+      </div>
+      <div class="ex t-flex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Pigeon Pose Yin — 3 min cada lado</div><div class="ex-pills"><span class="pill hl">3 min · hold máximo de la semana</span><span class="pill">Remodelación cápsula articular cadera</span></div></div><div class="ex-r"><div class="ex-sets">3min/lado</div><div class="ex-muscle">Caderas</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>3 minutos</h4><p>Puede parecer eterno — es la duración donde ocurre la remodelación de la cápsula articular de cadera. Respira. Cada exhale te lleva un poco más profundo de forma pasiva.</p><a class="vlink" href="https://www.youtube.com/results?search_query=pigeon+pose+yin+3+minutes+sunday" target="_blank">Ver demo</a></div><div class="dc"><h4>Progresión</h4><p>S1–2: 2min · S3: 3min · S4–6: 3min con forehead más baja · S7–8: pigeon plana. Cada domingo de Yin es un paso hacia el nivel intermedio de flexibilidad de cadera.</p></div></div></div>
+      </div>
+      <div class="ex t-flex" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Seated Forward Fold Yin — 2×90s</div><div class="ex-pills"><span class="pill hl">2×90s · pasivo · mayor profundidad de la semana</span></div></div><div class="ex-r"><div class="ex-sets">2×90s</div><div class="ex-muscle">Isquios</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Yin vs activo</h4><p>En Yin: no empujes. Deja que la gravedad te haga caer hacia adelante durante 90s. La diferencia entre yin y activo: el yin llega al tejido conectivo profundo (fascia). El activo trabaja el músculo.</p><a class="vlink" href="https://www.youtube.com/results?search_query=seated+forward+fold+yin+90+seconds+passive" target="_blank">Ver demo</a></div><div class="dc"><h4>Semana 3</h4><p>¿Más profunda que el primer domingo? Si notas que los dedos llegan más abajo → el tejido conectivo de los isquios está respondiendo. El objetivo: manos en los pies en semana 6–8.</p></div></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sec open">
+    <div class="sec-hdr" onclick="tS(this)"><div><span class="sec-tag abs">Abdominales · Día 6/6 · Reset Total</span><div class="sec-title">Core Mínimo — Mantenimiento</div><div class="sec-meta">Dos ejercicios · Sin fatiga · Conexión neuromuscular · 8 min</div></div><div class="sec-r"><div class="sec-time">8'</div><div class="chev">▾</div></div></div>
+    <div class="sec-body"><div class="ex-list">
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Dead Bug — 2×8 · muy suave</div><div class="ex-pills"><span class="pill hl">2×8 · sin fatiga · mantenimiento de conexión neural</span></div></div><div class="ex-r"><div class="ex-sets">2×8</div><div class="ex-muscle">Core profundo</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>Reset neurológico</h4><p>El objetivo es mantener la conexión neuromuscular con el transverso durante el día de descanso. Mantenimiento, no entrenamiento. El lunes empiezas con el core ya "activado" — no tienes que reconectar.</p></div><div class="dc"><h4>Semana 4 preview</h4><p>La próxima semana el dead bug sube a 5–6s de extensión consistente. Si esta semana ya fue fácil a 5s → semana 4 añadirás ligero peso en el tobillo (0.5–1kg).</p></div></div></div>
+      </div>
+      <div class="ex t-abs" onclick="tE(this)">
+        <div class="ex-row"><div><div class="ex-name">Hollow Body Hold — 24s · reset semanal</div><div class="ex-pills"><span class="pill hl">3×24s · fácil · reset antes de semana 4</span></div></div><div class="ex-r"><div class="ex-sets">3×24s</div><div class="ex-muscle">Core</div><div class="ex-chev">▾</div></div></div>
+        <div class="ex-det"><div class="dg"><div class="dc"><h4>24s → 36s el lunes</h4><p>Intencionalmente muy suave. El cuerpo necesita un día de estímulo bajo para absorber los 5 días de progresión. El lunes (S4) empiezas en 36–37s — notablemente más fácil que hace 3 semanas.</p></div><div class="dc"><h4>Semana 4 objetivos hollow</h4><p>LUN: 36s → MAR: 39s → JUE: 43s → VIE: 47s → SÁB: 40s → DOM: 26s. En 2 semanas más: 50s → 3 semanas más: 60s → L-sit progressions.</p></div></div></div>
+      </div>
+    </div>
+    <div class="cr"><div class="cr-lbl">⚡ Creatina · Semana 3 completada</div><p><strong>Con el desayuno</strong>. Semana 3 completa: 5 sesiones gym + sábado en casa + domingo activo. <strong>Dominada asistida a 60kg — hito conseguido.</strong> Hip Thrust a 60kg. Bench press en 27.5kg — en plan. Descansa bien hoy. El lunes (S4) empiezas más fuerte.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(d){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.wn').forEach(w=>w.classList.remove('active'));
+  document.getElementById(d).classList.add('active');
+  document.querySelector('.wn.d-'+d).classList.add('active');
+}
+function tS(h){h.parentElement.classList.toggle('open');}
+function tE(c){c.classList.toggle('open');}
+show('lun');
+</script>
+</body>
+</html>
